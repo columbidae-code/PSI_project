@@ -1,7 +1,6 @@
 using beveikZinojau.lt.Services.Accentuation;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameEnum;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameRecords;
-using beveikZinojau.lt.Exceptions;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -43,36 +42,17 @@ public class AccentuationController : ControllerBase
     [HttpPost("session/{sessionId:guid}/questions")]
     public async Task<IActionResult> GetQuestion(Guid sessionId)
     {
-        try
-        {
-            var (question, sessionMissing) = await _questionService.GetQuestionAsync(
-                sessionId,
-                HttpContext.RequestAborted);
+        var (question, sessionMissing) = await _questionService.GetQuestionAsync(
+            sessionId,
+            HttpContext.RequestAborted);
 
-            if (sessionMissing)
-                return NotFound("Session not found or expired.");
+        if (sessionMissing)
+            return NotFound("Session not found or expired.");
 
-            if (question is null)
+        if (question is null)
             return Conflict("Round finished or no unused questions remain.");
 
-            return Ok(question);
-        }
-        catch (InvalidGameDataException ex)
-        {
-            Console.WriteLine($"Error occurred while fetching question: {ex.Message}");
-            return StatusCode(
-                StatusCodes.Status404NotFound,
-                "Game data is not found."
-            );
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Unexpected error occurred while fetching question: {ex.Message}");
-            return StatusCode(
-                StatusCodes.Status500InternalServerError,
-                "An unexpected error occurred."
-            );
-        }
+        return Ok(question);
     }
 
     [HttpPost("session/{sessionId:guid}/answer")]

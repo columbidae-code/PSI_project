@@ -5,7 +5,7 @@ using beveikZinojau.lt.Services.History.HistoryGameEnum;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
-using beveikZinojau.lt.Exceptions;
+
 
 
 namespace beveikZinojau.lt.Services.History;
@@ -74,23 +74,14 @@ public class HistoryGameService
     public async Task<(HistoryQuestionIssued? Question, bool SessionMissing)> GetQuestionAsync(Guid sessionId)
     {
         var session = sessions.Get(sessionId);
-
-        if (session is null) 
-            return (null, true);
+        if (session is null) return (null, true);
 
         if (session.IsFull)
+        {
             return (null, false);
+        }
 
         IReadOnlyList<HistoryEvent> events = await repository.GetEventsAsync();
-
-        if (events.Count == 0)
-        {
-            throw new InvalidGameDataException(
-                "PostgreSQL History Events",
-                "Events",
-                "No events available to generate questions."
-            );
-        }
 
         for (int attempt = 0; attempt < 200; attempt++)
         {

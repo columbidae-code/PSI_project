@@ -60,20 +60,11 @@ namespace beveikZinojau.lt.Controllers
 
                 return Ok(question);
             }
-            catch (InvalidGameDataException ex)
+            catch (InvalidGameDataException)
             {
-                Console.WriteLine($"Error occurred while fetching question: {ex.Message}");
                 return StatusCode(
-                    StatusCodes.Status404NotFound,
-                    "Game data is not found."
-                );
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Unexpected error occurred while fetching question: {ex.Message}");
-                return StatusCode(
-                    StatusCodes.Status500InternalServerError,
-                    "An unexpected error occurred."
+                    StatusCodes.Status503ServiceUnavailable,
+                    "Geography data is unavailable."
                 );
             }
         }

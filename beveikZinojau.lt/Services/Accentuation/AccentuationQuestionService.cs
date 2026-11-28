@@ -3,7 +3,6 @@ using beveikZinojau.lt.Scoring;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
-using beveikZinojau.lt.Exceptions;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 
@@ -38,15 +37,6 @@ public class AccentuationQuestionService
         IReadOnlyList<AccentuationEntry> entries = await _repository.GetEntriesAsync(
             session.Levels,
             cancellationToken);
-
-        if (entries.Count == 0)
-        {
-            throw new InvalidGameDataException(
-                "Accentuation Entries",
-                "Entries",
-                "No entries available to generate questions."
-            );
-        }
 
         foreach (AccentuationEntry entry in entries.OrderBy(_ => session.NextRandom()))
         {

@@ -2,7 +2,6 @@ using beveikZinojau.lt.Models;
 using beveikZinojau.lt.Services.History;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
 using beveikZinojau.lt.Services.History.HistoryGameEnum;
-using beveikZinojau.lt.Exceptions;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
@@ -37,35 +36,16 @@ namespace beveikZinojau.lt.Controllers
         [HttpPost("session/{sessionId:guid}/questions")]
         public async Task<IActionResult> GetQuestion(Guid sessionId)
         {
-            try
-            {
-                var (question, sessionMissing) =
-                    await gameService.GetQuestionAsync(sessionId);
+            var (question, sessionMissing) =
+                await gameService.GetQuestionAsync(sessionId);
 
-                if (sessionMissing)
-                    return NotFound("Session not found or expired.");
+            if (sessionMissing)
+                return NotFound("Session not found or expired.");
 
-                if (question is null)
-                    return Conflict("Round finished or no unused questions remain.");
+            if (question is null)
+                return Conflict("Round finished or no unused questions remain.");
 
-                return Ok(question);
-            }
-            catch (InvalidGameDataException ex)
-            {
-                Console.WriteLine($"Error occurred while fetching question: {ex.Message}");
-                return StatusCode(
-                    StatusCodes.Status404NotFound,
-                    "Game data is not found."
-                );
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Unexpected error occurred while fetching question: {ex.Message}");
-                return StatusCode(
-                    StatusCodes.Status500InternalServerError,
-                    "An unexpected error occurred."
-                );
-            }
+            return Ok(question);
         }
 
         [HttpPost("session/{sessionId:guid}/answer")]
