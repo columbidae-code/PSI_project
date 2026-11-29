@@ -7,26 +7,21 @@ namespace beveikZinojau.lt.Models
     public class GameSession<TKey> where TKey : notnull, IEquatable<TKey>
     {
 
-        private readonly object Sync = new();
+        protected readonly object sync = new();
         private readonly HashSet<TKey> usedQuestions = new();
         private readonly Dictionary<Guid, PlayerProgress> players = new();
 
 
         private int generatedQuestions = 0;
         public int QuestionCount { get; }
-        public IReadOnlyList<string> QuestionTypes { get; }
         public string? UserId { get; }
 
 
 
 
-        public GameSession(
-            int questionCount,
-            List<string> questionTypes,
-            string? userId)
+        public GameSession(int questionCount, string? userId)
         {
             QuestionCount = questionCount;
-            QuestionTypes = Array.AsReadOnly(questionTypes.ToArray());
             UserId = userId;
         }
 
@@ -34,7 +29,7 @@ namespace beveikZinojau.lt.Models
             TKey questionKey,
             out int questionNumber)
         {
-            lock (Sync)
+            lock (sync)
             {
                 if (generatedQuestions >= QuestionCount ||
                     !usedQuestions.Add(questionKey))
@@ -52,7 +47,7 @@ namespace beveikZinojau.lt.Models
 
         public Guid AddPlayer()
         {
-            lock (Sync)
+            lock (sync)
             {
                 Guid playerId = Guid.NewGuid();
                 players.Add(playerId, new PlayerProgress());
@@ -63,7 +58,7 @@ namespace beveikZinojau.lt.Models
 
         public bool HasPlayer(Guid playerId)
         {
-            lock (Sync)
+            lock (sync)
             {
                 return players.ContainsKey(playerId);
             }
@@ -71,7 +66,7 @@ namespace beveikZinojau.lt.Models
 
         public int RecordAnswer(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
         {
-            lock (Sync)
+            lock (sync)
             {
                 PlayerProgress progress = players[playerId];
                 progress.RecordAnswer(isCorrect, points, answerTimeSeconds);
@@ -82,7 +77,7 @@ namespace beveikZinojau.lt.Models
 
         public PlayerStats? GetPlayerStats(Guid playerId)
         {
-            lock (Sync)
+            lock (sync)
             {
                 if (!players.TryGetValue(playerId, out var progress))
                     return null;
@@ -97,7 +92,7 @@ namespace beveikZinojau.lt.Models
         //True only for the first caller
         public bool TryMarkSaved(Guid playerId)
         {
-            lock (Sync)
+            lock (sync)
             {
                 if (!players.TryGetValue(playerId, out var progress) || progress.Saved)
                     return false;
@@ -109,7 +104,7 @@ namespace beveikZinojau.lt.Models
         // Used when the database write failed so the save can be retried
         public void UnmarkSaved(Guid playerId)
         {
-            lock (Sync)
+            lock (sync)
             {
                 if (players.TryGetValue(playerId, out var progress))
                     progress.Saved = false;
@@ -119,17 +114,17 @@ namespace beveikZinojau.lt.Models
         {
             get
             {
-                lock (Sync)
+                lock (sync)
                     return generatedQuestions >= QuestionCount;
             }
         }
     }
 
     public class GameSession<TKey, TCategory> : GameSession<TKey> 
-        where TKey : IEquatable<TKey>
+        where TKey : notnull, IEquatable<TKey>
     {
         public IReadOnlyList<TCategory> Categories { get; }
-        public GameSession(int questionCount, IEnumerable<TCategory> categories, List<string> questionTypes, string? userId) : base(questionCount, questionTypes, userId)
+        public GameSession(int questionCount, IEnumerable<TCategory> categories, string? userId) : base(questionCount, userId)
         {
             ArgumentNullException.ThrowIfNull(categories);
             Categories = Array.AsReadOnly(categories.ToArray());

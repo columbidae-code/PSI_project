@@ -35,7 +35,7 @@ public class AccentuationQuestionService
             return (null, false);
 
         IReadOnlyList<AccentuationEntry> entries = await _repository.GetEntriesAsync(
-            session.Levels,
+            session.Categories,
             cancellationToken);
 
         foreach (AccentuationEntry entry in entries.OrderBy(_ => session.NextRandom()))

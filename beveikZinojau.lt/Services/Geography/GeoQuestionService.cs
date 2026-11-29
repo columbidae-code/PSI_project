@@ -47,7 +47,7 @@ public class GeoQuestionService
             );
         }
 
-        foreach (GeneratedGeoQuestion generated in generator.GenerateCandidates(session.QuestionTypes, countries))
+        foreach (GeneratedGeoQuestion generated in generator.GenerateCandidates(session.Categories, countries))
         {
             if (!session.TryRecordQuestion(generated.Key, out int number))
             {

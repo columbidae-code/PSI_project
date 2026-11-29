@@ -7,7 +7,7 @@ public class GeoQuestionSessionTests
     [Fact]
     public void TryRecordQuestion_DuplicateQuestion_ReturnsFalse()
     {
-        var session = new GeoQuestionSession(
+        var session = new GameSession<GeoQuestionKey, string>(
             5,
             new List<string> { "capital" },
             null
@@ -25,7 +25,7 @@ public class GeoQuestionSessionTests
     [Fact]
     public void TryRecordQuestion_StopsAtQuestionLimit()
     {
-        var session = new GeoQuestionSession(
+        var session = new GameSession<GeoQuestionKey, string>(
             2,
             new List<string> { "capital" },
             null
@@ -52,7 +52,7 @@ public class GeoQuestionSessionTests
     [Fact]
     public void RecordAnswer_UpdatesPlayerStatistics()
     {
-        var session = new GeoQuestionSession(
+        var session = new GameSession<GeoQuestionKey, string>(
             5,
             new List<string> { "capital" },
             null
@@ -75,7 +75,7 @@ public class GeoQuestionSessionTests
     [Fact]
     public void TryMarkSaved_PreventsDuplicateSave()
     {
-        var session = new GeoQuestionSession(
+        var session = new GameSession<GeoQuestionKey, string>(
             5,
             new List<string> { "capital" },
             null

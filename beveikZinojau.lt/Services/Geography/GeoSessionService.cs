@@ -42,9 +42,9 @@ public class GeoSessionService
 
         Guid sessionId = Guid.NewGuid();
 
-        GeoQuestionSession session = new(
+        GameSession<GeoQuestionKey, string> session = new(
             questionCount: request.QuestionCount,
-            questionTypes: selectedTypes,
+            categories: selectedTypes,
             userId: userId
         );
 
@@ -59,14 +59,14 @@ public class GeoSessionService
         return (new GeoSessionCreated(
             sessionId,
             session.QuestionCount,
-            session.QuestionTypes,
+            session.Categories,
             playerId
         ), null);
     }
 
-    public GeoQuestionSession? GetSession(Guid sessionId)
+    public GameSession<GeoQuestionKey, string>? GetSession(Guid sessionId)
     {
-        cache.TryGetValue<GeoQuestionSession>(
+        cache.TryGetValue<GameSession<GeoQuestionKey, string>>(
             $"geo-session:{sessionId}", out var session);
 
         return session;

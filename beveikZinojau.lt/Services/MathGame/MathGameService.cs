@@ -17,7 +17,7 @@ namespace beveikZinojau.lt.Services.MathGame
 
     public class MathGameService
     {
-        private readonly CacheStore<GeoQuestionSession> sessions;
+        private readonly CacheStore<GameSession<GeoQuestionKey, string>> sessions;
         private readonly CacheStore<StoredMathQuestion> questions;
         private readonly MathQuestionGenerator generator;
         private readonly ScoringCalculator scoring;
@@ -52,7 +52,7 @@ namespace beveikZinojau.lt.Services.MathGame
                 return (null, "Unknown operation selected.");
             }
 
-            GeoQuestionSession session = new(questionCount: request.QuestionCount, questionTypes: selectedTypes, userId: userId);
+            GameSession<GeoQuestionKey, string> session = new(request.QuestionCount, selectedTypes, userId);
 
             Guid sessionId = sessions.Add(session);
 
@@ -61,7 +61,7 @@ namespace beveikZinojau.lt.Services.MathGame
             return (new GeoSessionCreated(
                 sessionId,
                 session.QuestionCount,
-                session.QuestionTypes,
+                session.Categories,
                 playerId), null);
         }
 
@@ -77,7 +77,7 @@ namespace beveikZinojau.lt.Services.MathGame
 
             for (int attempt = 0; attempt < 200; attempt++)
             {
-                GeneratedMathQuestion generated = generator.Generate(session.QuestionTypes);
+                GeneratedMathQuestion generated = generator.Generate(session.Categories);
 
                 if (!session.TryRecordQuestion(generated.Key, out int number))
                 {
@@ -187,7 +187,7 @@ namespace beveikZinojau.lt.Services.MathGame
                     {
                         UserId = session.UserId,
                         CategoryId = categoryId,
-                        Difficulty = session.QuestionTypes.Max(t => MathQuestionRules.For(t).Difficulty),
+                        Difficulty = session.Categories.Max(t => MathQuestionRules.For(t).Difficulty),
                         Score = points,
                         QuestionsAnswered = answered,
                         CorrectAnswers = correct,

@@ -47,7 +47,7 @@ public class AccentuationResultService
                 {
                     UserId = session.UserId,
                     CategoryId = categoryId,
-                    Difficulty = session.Levels.Max(AccentuationQuestionRules.GetDifficultyForLevel),
+                    Difficulty = session.Categories.Max(AccentuationQuestionRules.GetDifficultyForLevel),
                     Score = points,
                     QuestionsAnswered = answered,
                     CorrectAnswers = correct,

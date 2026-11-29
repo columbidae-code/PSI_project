@@ -48,7 +48,7 @@ public class GeoResultService
                     UserId = session.UserId,
                     CategoryId = categoryId,
                     // A round mixes difficulties, so store the hardest selected type
-                    Difficulty = session.QuestionTypes.Max(t => GeoQuestionRules.For(t).Difficulty),
+                    Difficulty = session.Categories.Max(t => GeoQuestionRules.For(t).Difficulty),
                     Score = points,
                     QuestionsAnswered = answered,
                     CorrectAnswers = correct,

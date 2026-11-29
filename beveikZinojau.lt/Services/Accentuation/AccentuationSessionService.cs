@@ -42,7 +42,7 @@ public class AccentuationSessionService
         return (new AccentuationSessionCreated(
             sessionId,
             session.QuestionCount,
-            session.Levels,
+            session.Categories,
             playerId
         ), null);
     }
