@@ -19,11 +19,11 @@ namespace beveikZinojau.lt.Services.MathGame
     {
         private readonly CacheStore<GameSession<GeoQuestionKey, string>> _sessions;
         private readonly CacheStore<StoredMathQuestion> _questions;
-        private readonly MathQuestionGenerator _generator;
+        private readonly IMathQuestionGenerator _generator;
         private readonly IScoringCalculator _scoring;
         private readonly IStatsTracker _statsTracker;
 
-        public MathGameService(IMemoryCache cache, MathQuestionGenerator generator, IScoringCalculator scoring, IStatsTracker statsTracker)
+        public MathGameService(IMemoryCache cache, IMathQuestionGenerator generator, IScoringCalculator scoring, IStatsTracker statsTracker)
         {
             _sessions = new(cache, "math-session");
             _questions = new(cache, "math-question");

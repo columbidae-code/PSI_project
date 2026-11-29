@@ -12,8 +12,8 @@ namespace beveikZinojau.lt.Controllers
     [ApiController, Route("api")]
     public class GameDataController : ControllerBase
     {
-        private GameResultService _gameDataService;
-        public GameDataController(GameResultService service)
+        private IGameResultService _gameDataService;
+        public GameDataController(IGameResultService service)
         {
             _gameDataService = service;
         }

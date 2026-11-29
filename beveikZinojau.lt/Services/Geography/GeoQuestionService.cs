@@ -11,12 +11,12 @@ public class GeoQuestionService : IGeoQuestionService
 {
 
     private readonly IGeoSessionService _sessions;
-    private readonly GeoQuestionGenerator _generator;
+    private readonly IGeoQuestionGenerator _generator;
     private readonly CacheStore<StoredGeoQuestion> _questions;
     private readonly ICountryRepository _countryRepository;
     public GeoQuestionService(
         IGeoSessionService sessions,
-        GeoQuestionGenerator generator,
+        IGeoQuestionGenerator generator,
         IMemoryCache cache,
         ICountryRepository countryRepository)
     {

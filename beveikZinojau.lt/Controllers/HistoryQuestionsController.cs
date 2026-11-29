@@ -14,9 +14,9 @@ namespace beveikZinojau.lt.Controllers
     public class HistoryQuestionsController : ControllerBase
     {
         private readonly IMemoryCache _cache;
-        private readonly HistoryGameService _gameService;
+        private readonly IHistoryGameService _gameService;
 
-        public HistoryQuestionsController(IMemoryCache cache, HistoryGameService gameService)
+        public HistoryQuestionsController(IMemoryCache cache, IHistoryGameService gameService)
         {
             _cache = cache;
             _gameService = gameService;

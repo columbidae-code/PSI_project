@@ -11,16 +11,16 @@ namespace beveikZinojau.lt.Controllers;
 [ApiController, Route("api/accentuation")]
 public class AccentuationController : ControllerBase
 {
-    private readonly AccentuationSessionService _sessionService;
-    private readonly AccentuationQuestionService _questionService;
-    private readonly AccentuationAnswerService _answerService;
-    private readonly AccentuationResultService _resultService;
+    private readonly IAccentuationSessionService _sessionService;
+    private readonly IAccentuationQuestionService _questionService;
+    private readonly IAccentuationAnswerService _answerService;
+    private readonly IAccentuationResultService _resultService;
 
     public AccentuationController(
-        AccentuationSessionService sessionService,
-        AccentuationQuestionService questionService,
-        AccentuationAnswerService answerService,
-        AccentuationResultService resultService)
+        IAccentuationSessionService sessionService,
+        IAccentuationQuestionService questionService,
+        IAccentuationAnswerService answerService,
+        IAccentuationResultService resultService)
     {
         _sessionService = sessionService;
         _questionService = questionService;
