@@ -9,7 +9,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 
-namespace beveikZinojau.Tests.MathTests
+namespace beveikZinojau.Tests.MathGameTests
 {
     public class MathGameServiceTests : IDisposable
     {
