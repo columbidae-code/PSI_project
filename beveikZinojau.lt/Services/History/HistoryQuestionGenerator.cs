@@ -4,15 +4,15 @@ using beveikZinojau.lt.Services.History.HistoryGameRecords;
 
 namespace beveikZinojau.lt.Services.History;
 
-public sealed class HistoryQuestionGenerator
+public sealed class HistoryQuestionGenerator : IHistoryQuestionGenerator
 {
-        
+
     public GeneratedHistoryTimeline? GenerateTimeline(
         string scope,
         string period,
         DifficultyLevel difficulty,
         IReadOnlyList<HistoryEvent> allEvents)
-    {   
+    {
         var rule = HistoryQuestionRules.For(difficulty);
 
         // 1. Filter by scope ("Pasaulis" or "All") and period.

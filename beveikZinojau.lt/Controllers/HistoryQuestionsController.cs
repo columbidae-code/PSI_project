@@ -13,20 +13,20 @@ namespace beveikZinojau.lt.Controllers
     [ApiController, Route("api/historyquestions")]
     public class HistoryQuestionsController : ControllerBase
     {
-        private readonly IMemoryCache cache;
-        private readonly HistoryGameService gameService;
+        private readonly IMemoryCache _cache;
+        private readonly HistoryGameService _gameService;
 
         public HistoryQuestionsController(IMemoryCache cache, HistoryGameService gameService)
         {
-            this.cache = cache;
-            this.gameService = gameService;
+            _cache = cache;
+            _gameService = gameService;
         }
 
         [HttpPost("session")]
         public IActionResult StartSession([FromBody] HistorySessionCreateRequest request)
         {
             string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var (session, error) = gameService.CreateSession(request, userId);
+            var (session, error) = _gameService.CreateSession(request, userId);
 
             if (session is null)
                 return BadRequest(error);
@@ -40,7 +40,7 @@ namespace beveikZinojau.lt.Controllers
             try
             {
                 var (question, sessionMissing) =
-                    await gameService.GetQuestionAsync(sessionId);
+                    await _gameService.GetQuestionAsync(sessionId);
 
                 if (sessionMissing)
                     return NotFound("Session not found or expired.");
@@ -73,7 +73,7 @@ namespace beveikZinojau.lt.Controllers
             Guid sessionId,
             [FromBody] HistoryAnswerRequest request)
         {
-            var (answer, error) = gameService.CheckAnswer(sessionId, request);
+            var (answer, error) = _gameService.CheckAnswer(sessionId, request);
 
             IActionResult? mapped = error switch
             {
@@ -90,7 +90,7 @@ namespace beveikZinojau.lt.Controllers
             Guid sessionId,
             [FromQuery] Guid playerId)
         {
-            var (result, error) = await gameService.GetResultAsync(sessionId, playerId);
+            var (result, error) = await _gameService.GetResultAsync(sessionId, playerId);
 
             return GameErrorMapper.ToResult(error) ?? Ok(result);
         }

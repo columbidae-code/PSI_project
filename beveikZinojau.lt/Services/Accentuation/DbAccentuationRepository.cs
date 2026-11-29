@@ -6,11 +6,11 @@ namespace beveikZinojau.lt.Services.Accentuation;
 
 public sealed class DbAccentuationRepository : IAccentuationRepository
 {
-    private readonly AppDbContext db;
+    private readonly AppDbContext _db;
 
     public DbAccentuationRepository(AppDbContext db)
     {
-        this.db = db;
+        _db = db;
     }
 
     public async Task<IReadOnlyList<AccentuationEntry>> GetEntriesAsync(
@@ -19,7 +19,7 @@ public sealed class DbAccentuationRepository : IAccentuationRepository
     {
         List<int> selectedLevels = levels.ToList();
 
-        return await db.AccentuationEntries
+        return await _db.AccentuationEntries
             .AsNoTracking()
             .Where(entry => selectedLevels.Contains(entry.Level))
             .ToListAsync(cancellationToken);

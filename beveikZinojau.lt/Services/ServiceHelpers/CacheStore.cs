@@ -10,20 +10,20 @@ namespace beveikZinojau.lt.Services.ServiceHelpers
     public class CacheStore<T> where T : class
     {
         private static readonly TimeSpan Lifetime = TimeSpan.FromMinutes(30);
-        private readonly IMemoryCache cache;
-        private readonly string prefix;
+        private readonly IMemoryCache _cache;
+        private readonly string _prefix;
 
         public CacheStore(IMemoryCache cache, string prefix)
         {
-            this.cache = cache;
-            this.prefix = prefix;
+            _cache = cache;
+            _prefix = prefix;
         }
 
         // Stores the item under a new id and returns that id
         public Guid Add(T value)
         {
             Guid id = Guid.NewGuid();
-            cache.Set($"{prefix}:{id}", value, Lifetime);
+            _cache.Set($"{_prefix}:{id}", value, Lifetime);
             return id;
         }
 
@@ -31,7 +31,7 @@ namespace beveikZinojau.lt.Services.ServiceHelpers
         public T? Get(Guid id)
         {
 
-            return cache.TryGetValue($"{prefix}:{id}", out T? value) ? value : null;
+            return _cache.TryGetValue($"{_prefix}:{id}", out T? value) ? value : null;
         }
 
         public (T? Item, TError error) GetOrError<TError>(Guid Id, TError notFound) where TError : struct, Enum

@@ -5,7 +5,7 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 
-public class AccentuationSessionService
+public class AccentuationSessionService : IAccentuationSessionService
 {
     private readonly CacheStore<AccentuationSession> _sessions;
 
@@ -42,7 +42,7 @@ public class AccentuationSessionService
         return (new AccentuationSessionCreated(
             sessionId,
             session.QuestionCount,
-            session.Levels,
+            session.Categories,
             playerId
         ), null);
     }

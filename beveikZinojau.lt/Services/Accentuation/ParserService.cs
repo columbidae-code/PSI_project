@@ -7,7 +7,7 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 
-public class ParserService
+public class ParserService : IParserService
 {
     // Unicodes for lithuanian accentuation
     private const char RightAccent = '\u0301'; // Acute (dešininis)
