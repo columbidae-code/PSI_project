@@ -17,11 +17,12 @@ namespace beveikZinojau.lt.Controllers
     [ApiController, Route("api/mathquestions")]
     public class MathQuestionsController : ControllerBase
     {
-        private readonly MathGameService gameService;
+        private readonly IMathGameService _gameService;
 
-        public MathQuestionsController(MathGameService gameService)
+
+        public MathQuestionsController(IMathGameService gameService)
         {
-            this.gameService = gameService;
+            _gameService = gameService;
         }
 
 
@@ -32,7 +33,7 @@ namespace beveikZinojau.lt.Controllers
         {
 
             string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var (session, error) = gameService.CreateSession(request, userId);
+            var (session, error) = _gameService.CreateSession(request, userId);
 
             if (session is null)
                 return BadRequest(error);
@@ -44,7 +45,7 @@ namespace beveikZinojau.lt.Controllers
         [HttpPost("session/{sessionId:guid}/questions")]
         public IActionResult GetQuestion(Guid sessionId)
         {
-            var (question, sessionMissing) = gameService.GetQuestion(sessionId);
+            var (question, sessionMissing) = _gameService.GetQuestion(sessionId);
 
             if (sessionMissing)
                 return NotFound("Session not found or expired.");
@@ -62,7 +63,7 @@ namespace beveikZinojau.lt.Controllers
     Guid sessionId,
     [FromBody] MathAnswerRequest request)
         {
-            var (answer, error) = gameService.CheckAnswer(sessionId, request);
+            var (answer, error) = _gameService.CheckAnswer(sessionId, request);
 
             IActionResult? mapped = error switch
             {
@@ -80,7 +81,7 @@ namespace beveikZinojau.lt.Controllers
     Guid sessionId,
     [FromQuery] Guid playerId)
         {
-            var (result, error) = await gameService.GetResultAsync(sessionId, playerId);
+            var (result, error) = await _gameService.GetResultAsync(sessionId, playerId);
 
             return GameErrorMapper.ToResult(error) ?? Ok(result);
         }

@@ -6,23 +6,23 @@ using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoResultService
+public class GeoResultService : IGeoResultService
 {
-    private readonly GeoSessionService sessions;
-    private readonly StatsTracker statsTracker;
+    private readonly IGeoSessionService _sessions;
+    private readonly IStatsTracker _statsTracker;
 
     public GeoResultService(
-        GeoSessionService sessions,
-        StatsTracker statsTracker)
+        IGeoSessionService sessions,
+        IStatsTracker statsTracker)
     {
-        this.sessions = sessions;
-        this.statsTracker = statsTracker;
+        _sessions = sessions;
+        _statsTracker = statsTracker;
     }
 
     public async Task<(GeoGameResult? Result, GeoGameError Error)>
     GetResultAsync(Guid sessionId, Guid playerId)
     {
-        var session = sessions.GetSession(sessionId);
+        var session = _sessions.GetSession(sessionId);
 
         if (session is null)
             return (null, GeoGameError.SessionNotFound);
@@ -40,15 +40,15 @@ public class GeoResultService
         {
             try
             {
-                int categoryId = await statsTracker.GetOrCreateCategoryIdAsync(
+                int categoryId = await _statsTracker.GetOrCreateCategoryIdAsync(
                     GeoQuestionRules.CategoryName);
 
-                await statsTracker.RecordGameAsync(new AppGameResults
+                await _statsTracker.RecordGameAsync(new AppGameResults
                 {
                     UserId = session.UserId,
                     CategoryId = categoryId,
                     // A round mixes difficulties, so store the hardest selected type
-                    Difficulty = session.QuestionTypes.Max(t => GeoQuestionRules.For(t).Difficulty),
+                    Difficulty = session.Categories.Max(t => GeoQuestionRules.For(t).Difficulty),
                     Score = points,
                     QuestionsAnswered = answered,
                     CorrectAnswers = correct,

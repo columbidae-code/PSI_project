@@ -7,28 +7,28 @@ using beveikZinojau.lt.Exceptions;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoQuestionService
+public class GeoQuestionService : IGeoQuestionService
 {
 
-    private readonly GeoSessionService sessions;
-    private readonly GeoQuestionGenerator generator;
-    private readonly CacheStore<StoredGeoQuestion> questions;
-    private readonly ICountryRepository countryRepository;
+    private readonly IGeoSessionService _sessions;
+    private readonly IGeoQuestionGenerator _generator;
+    private readonly CacheStore<StoredGeoQuestion> _questions;
+    private readonly ICountryRepository _countryRepository;
     public GeoQuestionService(
-        GeoSessionService sessions,
-        GeoQuestionGenerator generator,
+        IGeoSessionService sessions,
+        IGeoQuestionGenerator generator,
         IMemoryCache cache,
         ICountryRepository countryRepository)
     {
-        this.sessions = sessions;
-        this.generator = generator;
-        questions = new(cache, "geo-question");
-        this.countryRepository = countryRepository;
+        _sessions = sessions;
+        _generator = generator;
+        _questions = new(cache, "geo-question");
+        _countryRepository = countryRepository;
     }
 
     public async Task<(GeoQuestionIssued? Question, bool SessionMissing)> GetQuestionAsync(Guid sessionId)
     {
-        var session = sessions.GetSession(sessionId);
+        var session = _sessions.GetSession(sessionId);
 
         if (session is null)
             return (null, true);
@@ -36,7 +36,7 @@ public class GeoQuestionService
         if (session.IsFull)
             return (null, false);
 
-        IReadOnlyList<Country> countries = await countryRepository.GetCountriesAsync();
+        IReadOnlyList<Country> countries = await _countryRepository.GetCountriesAsync();
 
         if (countries.Count == 0)
         {
@@ -47,7 +47,7 @@ public class GeoQuestionService
             );
         }
 
-        foreach (GeneratedGeoQuestion generated in generator.GenerateCandidates(session.QuestionTypes, countries))
+        foreach (GeneratedGeoQuestion generated in _generator.GenerateCandidates(session.Categories, countries))
         {
             if (!session.TryRecordQuestion(generated.Key, out int number))
             {
@@ -66,7 +66,7 @@ public class GeoQuestionService
                 CorrectOptionIndex = generated.CorrectOptionIndex
             };
 
-            Guid questionId = questions.Add(stored);
+            Guid questionId = _questions.Add(stored);
 
 
             GeoQuestionIssued question = new(

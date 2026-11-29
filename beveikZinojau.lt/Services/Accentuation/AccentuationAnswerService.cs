@@ -7,16 +7,16 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 
-public class AccentuationAnswerService
+public class AccentuationAnswerService : IAccentuationAnswerService
 {
-    private readonly AccentuationSessionService _sessions;
+    private readonly IAccentuationSessionService _sessions;
     private readonly CacheStore<StoredAccentuationQuestion> _questions;
-    private readonly ScoringCalculator _scoring;
+    private readonly IScoringCalculator _scoring;
 
     public AccentuationAnswerService(
-        AccentuationSessionService sessions,
+        IAccentuationSessionService sessions,
         IMemoryCache cache,
-        ScoringCalculator scoring)
+        IScoringCalculator scoring)
     {
         _sessions = sessions;
         _questions = new(cache, "acc-question");

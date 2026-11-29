@@ -13,7 +13,7 @@ using System.Text;
 namespace beveikZinojau.lt.Services
 {
 
-    public class AuthService
+    public class AuthService : IAuthService
     {
         private readonly UserManager<AppUser> _userManager;
 

@@ -13,21 +13,21 @@ namespace beveikZinojau.lt.Controllers
     [ApiController, Route("api/geoquestions")]
     public class GeoQuestionsController : ControllerBase
     {
-        private readonly GeoSessionService sessionService;
-        private readonly GeoQuestionService questionService;
-        private readonly GeoAnswerService answerService;
-        private readonly GeoResultService resultService;
+        private readonly IGeoSessionService _sessionService;
+        private readonly IGeoQuestionService _questionService;
+        private readonly IGeoAnswerService _answerService;
+        private readonly IGeoResultService _resultService;
 
         public GeoQuestionsController(
-            GeoSessionService sessionService,
-            GeoQuestionService questionService,
-            GeoAnswerService answerService,
-            GeoResultService resultService)
+            IGeoSessionService sessionService,
+            IGeoQuestionService questionService,
+            IGeoAnswerService answerService,
+            IGeoResultService resultService)
         {
-            this.sessionService = sessionService;
-            this.questionService = questionService;
-            this.answerService = answerService;
-            this.resultService = resultService;
+            _sessionService = sessionService;
+            _questionService = questionService;
+            _answerService = answerService;
+            _resultService = resultService;
         }
 
         [HttpPost("session")]
@@ -36,7 +36,7 @@ namespace beveikZinojau.lt.Controllers
         {
 
             string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            var (session, error) = sessionService.CreateSession(request, userId);
+            var (session, error) = _sessionService.CreateSession(request, userId);
 
             if (session is null)
                 return BadRequest(error);
@@ -50,7 +50,7 @@ namespace beveikZinojau.lt.Controllers
             try
             {
                 var (question, sessionMissing) =
-                    await questionService.GetQuestionAsync(sessionId);
+                    await _questionService.GetQuestionAsync(sessionId);
 
                 if (sessionMissing)
                     return NotFound("Session not found or expired.");
@@ -60,11 +60,20 @@ namespace beveikZinojau.lt.Controllers
 
                 return Ok(question);
             }
-            catch (InvalidGameDataException)
+            catch (InvalidGameDataException ex)
             {
+                Console.WriteLine($"Error occurred while fetching question: {ex.Message}");
                 return StatusCode(
-                    StatusCodes.Status503ServiceUnavailable,
-                    "Geography data is unavailable."
+                    StatusCodes.Status404NotFound,
+                    "Game data is not found."
+                );
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Unexpected error occurred while fetching question: {ex.Message}");
+                return StatusCode(
+                    StatusCodes.Status500InternalServerError,
+                    "An unexpected error occurred."
                 );
             }
         }
@@ -74,7 +83,7 @@ namespace beveikZinojau.lt.Controllers
     Guid sessionId,
     [FromBody] GeoAnswerRequest request)
         {
-            var (answer, error) = answerService.CheckAnswer(sessionId, request);
+            var (answer, error) = _answerService.CheckAnswer(sessionId, request);
 
             IActionResult? mapped = error switch
             {
@@ -92,7 +101,7 @@ namespace beveikZinojau.lt.Controllers
     Guid sessionId,
     [FromQuery] Guid playerId)
         {
-            var (result, error) = await resultService.GetResultAsync(sessionId, playerId);
+            var (result, error) = await _resultService.GetResultAsync(sessionId, playerId);
 
             return GameErrorMapper.ToResult(error) ?? Ok(result);
         }

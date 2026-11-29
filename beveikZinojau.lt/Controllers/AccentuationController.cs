@@ -1,6 +1,7 @@
 using beveikZinojau.lt.Services.Accentuation;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameEnum;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameRecords;
+using beveikZinojau.lt.Exceptions;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
@@ -10,16 +11,16 @@ namespace beveikZinojau.lt.Controllers;
 [ApiController, Route("api/accentuation")]
 public class AccentuationController : ControllerBase
 {
-    private readonly AccentuationSessionService _sessionService;
-    private readonly AccentuationQuestionService _questionService;
-    private readonly AccentuationAnswerService _answerService;
-    private readonly AccentuationResultService _resultService;
+    private readonly IAccentuationSessionService _sessionService;
+    private readonly IAccentuationQuestionService _questionService;
+    private readonly IAccentuationAnswerService _answerService;
+    private readonly IAccentuationResultService _resultService;
 
     public AccentuationController(
-        AccentuationSessionService sessionService,
-        AccentuationQuestionService questionService,
-        AccentuationAnswerService answerService,
-        AccentuationResultService resultService)
+        IAccentuationSessionService sessionService,
+        IAccentuationQuestionService questionService,
+        IAccentuationAnswerService answerService,
+        IAccentuationResultService resultService)
     {
         _sessionService = sessionService;
         _questionService = questionService;
@@ -42,17 +43,36 @@ public class AccentuationController : ControllerBase
     [HttpPost("session/{sessionId:guid}/questions")]
     public async Task<IActionResult> GetQuestion(Guid sessionId)
     {
-        var (question, sessionMissing) = await _questionService.GetQuestionAsync(
-            sessionId,
-            HttpContext.RequestAborted);
+        try
+        {
+            var (question, sessionMissing) = await _questionService.GetQuestionAsync(
+                sessionId,
+                HttpContext.RequestAborted);
 
-        if (sessionMissing)
-            return NotFound("Session not found or expired.");
+            if (sessionMissing)
+                return NotFound("Session not found or expired.");
 
-        if (question is null)
-            return Conflict("Round finished or no unused questions remain.");
+            if (question is null)
+                return Conflict("Round finished or no unused questions remain.");
 
-        return Ok(question);
+            return Ok(question);
+        }
+        catch (InvalidGameDataException ex)
+        {
+            Console.WriteLine($"Error occurred while fetching question: {ex.Message}");
+            return StatusCode(
+                StatusCodes.Status404NotFound,
+                "Game data is not found."
+            );
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Unexpected error occurred while fetching question: {ex.Message}");
+            return StatusCode(
+                StatusCodes.Status500InternalServerError,
+                "An unexpected error occurred."
+            );
+        }
     }
 
     [HttpPost("session/{sessionId:guid}/answer")]

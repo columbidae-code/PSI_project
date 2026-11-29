@@ -4,9 +4,9 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoSessionService
+public class GeoSessionService : IGeoSessionService
 {
-    private readonly IMemoryCache cache;
+    private readonly IMemoryCache _cache;
 
     private static readonly HashSet<string> SupportedQuestionTypes = new()
     {
@@ -19,7 +19,7 @@ public class GeoSessionService
 
     public GeoSessionService(IMemoryCache cache)
     {
-        this.cache = cache;
+        _cache = cache;
     }
 
     public (GeoSessionCreated? Session, string? Error)
@@ -42,14 +42,14 @@ public class GeoSessionService
 
         Guid sessionId = Guid.NewGuid();
 
-        GeoQuestionSession session = new(
+        GameSession<GeoQuestionKey, string> session = new(
             questionCount: request.QuestionCount,
-            questionTypes: selectedTypes,
+            categories: selectedTypes,
             userId: userId,
             isMultiplayer: request.IsMultiplayer
         );
 
-        cache.Set(
+        _cache.Set(
             $"geo-session:{sessionId}",
             session,
             TimeSpan.FromMinutes(30)
@@ -60,14 +60,14 @@ public class GeoSessionService
         return (new GeoSessionCreated(
             sessionId,
             session.QuestionCount,
-            session.QuestionTypes,
+            session.Categories,
             playerId
         ), null);
     }
 
-    public GeoQuestionSession? GetSession(Guid sessionId)
+    public GameSession<GeoQuestionKey, string>? GetSession(Guid sessionId)
     {
-        cache.TryGetValue<GeoQuestionSession>(
+        _cache.TryGetValue<GameSession<GeoQuestionKey, string>>(
             $"geo-session:{sessionId}", out var session);
 
         return session;

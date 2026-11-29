@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Services
 {
-    public class GameResultService
+    public class GameResultService : IGameResultService
     {
         private readonly AppDbContext _db;
         public GameResultService(AppDbContext db)

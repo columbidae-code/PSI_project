@@ -8,7 +8,7 @@ namespace beveikZinojau.lt.Services.MathGame
 {
 
 
-    public sealed class MathQuestionGenerator
+    public sealed class MathQuestionGenerator : IMathQuestionGenerator
     {
         // Question type -> symbol shown to the player
         private static readonly Dictionary<string, char> Symbols = new()
@@ -19,14 +19,14 @@ namespace beveikZinojau.lt.Services.MathGame
             ["div"] = '÷'
         };
 
-        public static bool IsSupported(string questionType)
+        public bool IsSupported(string questionType)
         {
             return Symbols.ContainsKey(questionType);
         }
 
         // Makes one random question of one of the given types
         public GeneratedMathQuestion Generate(IReadOnlyList<string> questionTypes)
-        {   
+        {
             string type = questionTypes[Random.Shared.Next(questionTypes.Count)];
 
             int firstOperand;

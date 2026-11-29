@@ -6,7 +6,7 @@ using Microsoft.Extensions.Options;
 
 namespace beveikZinojau.lt.Scoring
 {
-    public class ScoringCalculator
+    public class ScoringCalculator : IScoringCalculator
     {
         private readonly ScoringConfig _config;
 

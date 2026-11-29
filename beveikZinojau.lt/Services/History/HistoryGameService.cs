@@ -5,35 +5,35 @@ using beveikZinojau.lt.Services.History.HistoryGameEnum;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
-
+using beveikZinojau.lt.Exceptions;
 
 
 namespace beveikZinojau.lt.Services.History;
 
 
 
-public class HistoryGameService
+public class HistoryGameService : IHistoryGameService
 {
-    private readonly CacheStore<HistorySession> sessions;
-    private readonly CacheStore<StoredHistoryQuestion> questions;
-    private readonly HistoryQuestionGenerator generator;
-    private readonly ScoringCalculator scoring;
-    private readonly StatsTracker statsTracker;
-    private readonly IHistoryRepository repository;
+    private readonly CacheStore<HistorySession> _sessions;
+    private readonly CacheStore<StoredHistoryQuestion> _questions;
+    private readonly IHistoryQuestionGenerator _generator;
+    private readonly IScoringCalculator _scoring;
+    private readonly IStatsTracker _statsTracker;
+    private readonly IHistoryRepository _repository;
 
     public HistoryGameService(
         IMemoryCache cache,
-        HistoryQuestionGenerator generator,
-        ScoringCalculator scoring,
-        StatsTracker statsTracker,
+        IHistoryQuestionGenerator generator,
+        IScoringCalculator scoring,
+        IStatsTracker statsTracker,
         IHistoryRepository repository)
     {
-        sessions = new(cache, "history-session");
-        questions = new(cache, "history-question");
-        this.generator = generator;
-        this.scoring = scoring;
-        this.statsTracker = statsTracker;
-        this.repository = repository;
+        _sessions = new(cache, "history-session");
+        _questions = new(cache, "history-question");
+        _generator = generator;
+        _scoring = scoring;
+        _statsTracker = statsTracker;
+        _repository = repository;
     }
 
     public (HistorySessionCreated? Session, string? Error) CreateSession(
@@ -58,7 +58,7 @@ public class HistoryGameService
             isMultiplayer: request.IsMultiplayer
         );
 
-        Guid sessionId = sessions.Add(session);
+        Guid sessionId = _sessions.Add(session);
 
         Guid playerId = session.AddPlayer();
 
@@ -74,19 +74,28 @@ public class HistoryGameService
 
     public async Task<(HistoryQuestionIssued? Question, bool SessionMissing)> GetQuestionAsync(Guid sessionId)
     {
-        var session = sessions.Get(sessionId);
-        if (session is null) return (null, true);
+        var session = _sessions.Get(sessionId);
+
+        if (session is null) 
+            return (null, true);
 
         if (session.IsFull)
-        {
             return (null, false);
-        }
 
-        IReadOnlyList<HistoryEvent> events = await repository.GetEventsAsync();
+        IReadOnlyList<HistoryEvent> events = await _repository.GetEventsAsync();
+
+        if (events.Count == 0)
+        {
+            throw new InvalidGameDataException(
+                "PostgreSQL History Events",
+                "Events",
+                "No events available to generate questions."
+            );
+        }
 
         for (int attempt = 0; attempt < 200; attempt++)
         {
-            var generated = generator.GenerateTimeline(
+            var generated = _generator.GenerateTimeline(
                 session.Scope,
                 session.Period,
                 session.Difficulty,
@@ -114,7 +123,7 @@ public class HistoryGameService
                 CorrectEvents = generated.CorrectChronologicalEvents
             };
 
-            Guid questionId = questions.Add(stored);
+            Guid questionId = _questions.Add(stored);
 
             HistoryTimelineRule rule = HistoryQuestionRules.For(session.Difficulty);
 
@@ -134,13 +143,13 @@ public class HistoryGameService
 
     public (HistoryAnswerChecked? Answer, HistoryGameError Error) CheckAnswer(Guid sessionId, HistoryAnswerRequest request)
     {
-        var (session, sessionError) = sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
+        var (session, sessionError) = _sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
         if (session is null) return (null, sessionError);
 
         if (!session.HasPlayer(request.PlayerId))
             return (null, HistoryGameError.PlayerNotFound);
 
-        var (question, questionError) = questions.GetOrError(request.QuestionId, HistoryGameError.QuestionNotFound);
+        var (question, questionError) = _questions.GetOrError(request.QuestionId, HistoryGameError.QuestionNotFound);
         if (question is null) return (null, questionError);
 
         if (question.SessionId != sessionId)
@@ -161,7 +170,7 @@ public class HistoryGameService
             return (null, HistoryGameError.AlreadyAnswered);
         }
 
-        int pointsEarned = scoring.Calculate(
+        int pointsEarned = _scoring.Calculate(
             isCorrect,
             rule.Difficulty,
             new AnswerTiming(answerSeconds, rule.TimeLimitSeconds)
@@ -195,10 +204,10 @@ public class HistoryGameService
 
     public async Task<(HistoryGameResult? Result, HistoryGameError Error)> GetResultAsync(Guid sessionId, Guid playerId)
     {
-        var (session, sessionError) = sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
+        var (session, sessionError) = _sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
         if (session is null) return (null, sessionError);
 
-        var stats = session.GetProgressStats(playerId);
+        var stats = session.GetPlayerStats(playerId);
 
         if (stats is null)
             return (null, HistoryGameError.PlayerNotFound);
@@ -212,10 +221,10 @@ public class HistoryGameService
         {
             try
             {
-                int categoryId = await statsTracker.GetOrCreateCategoryIdAsync(
+                int categoryId = await _statsTracker.GetOrCreateCategoryIdAsync(
                     HistoryQuestionRules.CategoryName);
 
-                await statsTracker.RecordGameAsync(new AppGameResults
+                await _statsTracker.RecordGameAsync(new AppGameResults
                 {
                     UserId = session.UserId,
                     CategoryId = categoryId,
