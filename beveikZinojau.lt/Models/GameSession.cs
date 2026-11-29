@@ -89,6 +89,16 @@ namespace beveikZinojau.lt.Models
                     progress.TotalAnswerTimeSeconds);
             }
         }
+
+        //For specific stats
+        public TResult? Project<TResult>(Guid playerId, Func<PlayerStats, TResult> projector)
+        {
+            ArgumentNullException.ThrowIfNull(projector);
+
+            var stats = GetPlayerStats(playerId);
+            return stats is { } s ? projector(s) : default;
+        }
+
         //True only for the first caller
         public bool TryMarkSaved(Guid playerId)
         {
