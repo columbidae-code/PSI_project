@@ -26,13 +26,24 @@ namespace beveikZinojau.lt.Controllers
         [HttpGet("stats/{username}")]
         public async Task<IActionResult> GetUserStats(string username)
         {
-              return Ok(await _gameDataService.GetUserStatsAsync(username));
+            return Ok(await _gameDataService.GetUserStatsAsync(username));
         }
         [HttpGet("stats/{username}/summary")]
         public async Task<IActionResult> GetUserSummary(string username)
         {
 
             return Ok(await _gameDataService.GetUserSummaryAsync(username));
+        }
+
+        [HttpGet("stats/{username}/by-mode")]
+        public async Task<IActionResult> GetUserStatsByMode(string username, [FromQuery] string mode = "all")
+        {
+            if (mode is not ("all" or "single" or "multi" or "unknown"))
+                return BadRequest("Unknown game mode.");
+
+            return Ok(
+                await _gameDataService.GetUserStatsByModeAsync(username, mode)
+            );
         }
 
     }

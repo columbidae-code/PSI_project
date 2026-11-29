@@ -11,12 +11,19 @@ public class AccentuationSession
     public int QuestionCount { get; }
     public IReadOnlyList<int> Levels { get; }
     public string? UserId { get; }
+    public bool? IsMultiplayer { get; }
 
-    public AccentuationSession(int questionCount, List<int> levels, string? userId, int? seed = null)
+    public AccentuationSession(
+        int questionCount,
+        List<int> levels,
+        string? userId,
+        int? seed = null,
+        bool? isMultiplayer = null)
     {
         QuestionCount = questionCount;
         Levels = Array.AsReadOnly(levels.ToArray());
         UserId = userId;
+        IsMultiplayer = isMultiplayer;
         _rng = new Random(seed ?? Random.Shared.Next());
     }
 
@@ -56,11 +63,17 @@ public class AccentuationSession
 
     public int RecordAnswer(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
     {
+        return RecordAnswerWithStats(playerId, isCorrect, points, answerTimeSeconds).Points;
+    }
+
+    public PlayerStats RecordAnswerWithStats(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
+    {
         lock (_sync)
         {
             PlayerProgress progress = _players[playerId];
             progress.RecordAnswer(isCorrect, points, answerTimeSeconds);
-            return progress.Points;
+
+            return PlayerStats.FromProgress(progress);
         }
     }
 
@@ -71,11 +84,7 @@ public class AccentuationSession
             if (!_players.TryGetValue(playerId, out var progress))
                 return null;
 
-            return new PlayerStats(
-                progress.AnsweredQuestions,
-                progress.CorrectAnswers,
-                progress.Points,
-                progress.TotalAnswerTimeSeconds);
+            return PlayerStats.FromProgress(progress);
         }
     }
 

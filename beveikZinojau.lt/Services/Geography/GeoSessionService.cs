@@ -45,7 +45,8 @@ public class GeoSessionService
         GeoQuestionSession session = new(
             questionCount: request.QuestionCount,
             questionTypes: selectedTypes,
-            userId: userId
+            userId: userId,
+            isMultiplayer: request.IsMultiplayer
         );
 
         cache.Set(

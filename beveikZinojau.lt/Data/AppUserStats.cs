@@ -23,6 +23,7 @@ namespace beveikZinojau.lt.Data
         public double TotalAnswerTimeSeconds { get; set; }
 
         public uint RowVersion { get; set; }            // concurrency token
+        public int? BestStreak { get; set; }
 
     }
 }

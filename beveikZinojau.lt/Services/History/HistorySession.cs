@@ -6,13 +6,14 @@ public class HistorySession
 {
     private readonly object _sync = new();
     private readonly HashSet<string> _askedSignatures = new();
-    private readonly Dictionary<Guid, PlayerSessionStats> _players = new();
+    private readonly Dictionary<Guid, PlayerProgress> _players = new();
 
     public int QuestionCount { get; }
     public string Scope { get; }
     public string Period { get; }
     public DifficultyLevel Difficulty { get; }
     public string? UserId { get; }
+    public bool? IsMultiplayer { get; }
 
     public bool IsFull
     {
@@ -28,13 +29,15 @@ public class HistorySession
         string scope,
         string period,
         DifficultyLevel difficulty,
-        string? userId)
+        string? userId,
+        bool? isMultiplayer = null)
     {
         QuestionCount = questionCount;
         Scope = scope;
         Period = period;
         Difficulty = difficulty;
         UserId = userId;
+        IsMultiplayer = isMultiplayer;
     }
 
     public Guid AddPlayer()
@@ -42,7 +45,7 @@ public class HistorySession
         lock (_sync)
         {
             Guid playerId = Guid.NewGuid();
-            _players[playerId] = new PlayerSessionStats();
+            _players[playerId] = new PlayerProgress();
             return playerId;
         }
     }
@@ -71,16 +74,30 @@ public class HistorySession
 
     public int RecordAnswer(Guid playerId, bool isCorrect, int points, double seconds)
     {
+        return RecordAnswerWithStats(playerId, isCorrect, points, seconds).Points;
+    }
+
+    public PlayerStats RecordAnswerWithStats(Guid playerId, bool isCorrect, int points, double seconds)
+    {
         lock (_sync)
         {
-            if (!_players.TryGetValue(playerId, out var stats))
-                return 0;
+            if (!_players.TryGetValue(playerId, out var progress))
+                return default;
 
-            stats.AnsweredCount++;
-            if (isCorrect) stats.CorrectCount++;
-            stats.TotalPoints += points;
-            stats.TotalTimeSeconds += seconds;
-            return stats.TotalPoints;
+            progress.RecordAnswer(isCorrect, points, seconds);
+
+            return PlayerStats.FromProgress(progress);
+        }
+    }
+
+    public PlayerStats? GetProgressStats(Guid playerId)
+    {
+        lock (_sync)
+        {
+            if (!_players.TryGetValue(playerId, out var progress))
+                return null;
+
+            return PlayerStats.FromProgress(progress);
         }
     }
 
@@ -88,10 +105,15 @@ public class HistorySession
     {
         lock (_sync)
         {
-            if (!_players.TryGetValue(playerId, out var stats))
+            if (!_players.TryGetValue(playerId, out var progress))
                 return null;
 
-            return (stats.AnsweredCount, stats.CorrectCount, stats.TotalPoints, stats.TotalTimeSeconds);
+            return (
+                progress.AnsweredQuestions,
+                progress.CorrectAnswers,
+                progress.Points,
+                progress.TotalAnswerTimeSeconds
+            );
         }
     }
 
@@ -114,15 +136,6 @@ public class HistorySession
             if (_players.TryGetValue(playerId, out var stats))
                 stats.Saved = false;
         }
-    }
-
-    private class PlayerSessionStats
-    {
-        public int AnsweredCount { get; set; }
-        public int CorrectCount { get; set; }
-        public int TotalPoints { get; set; }
-        public double TotalTimeSeconds { get; set; }
-        public bool Saved { get; set; }
     }
 }
 

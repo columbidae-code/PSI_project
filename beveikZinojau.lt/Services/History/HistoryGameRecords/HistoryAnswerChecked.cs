@@ -5,5 +5,9 @@
         IReadOnlyList<TimelineCardRevealedDto> CorrectTimeline,
         int PointsEarned,
         int TotalPoints
-    );
+    )
+    {
+        public int CurrentStreak { get; init; }
+        public int BestStreak { get; init; }
+    }
 }

@@ -15,12 +15,15 @@ type Answer = {
   correctOptionIndex: number;
   pointsEarned: number;
   totalPoints: number;
+  currentStreak: number;
+  bestStreak: number;
 };
 type Result = {
   correctAnswers: number;
   totalQuestions: number;
   totalPoints: number;
   saved: boolean;
+  bestStreak: number;
 };
 
 async function api<T>(url: string, data?: object): Promise<T> {
@@ -42,10 +45,12 @@ async function api<T>(url: string, data?: object): Promise<T> {
 export default function InRound({
   questionCount,
   questionTypes,
+  isMultiplayer = false,
   onBack,
 }: {
   questionCount: number;
   questionTypes: string[];
+  isMultiplayer?: boolean;
   onBack: () => void;
 }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -59,7 +64,6 @@ export default function InRound({
   const [now, setNow] = useState(() => Date.now());
   const timeoutSent = useRef<string | null>(null);
   const [streak, setStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
   const [answerStatus, setAnswerStatus] = useState<
     "normal" | "skipped" | "timeout"
   >("normal");
@@ -85,6 +89,7 @@ export default function InRound({
         const newSession = await api<Session>("/api/geoquestions/session", {
           questionCount,
           questionTypes,
+          isMultiplayer,
         });
         const firstQuestion = await api<Question>(
           `/api/geoquestions/session/${newSession.sessionId}/questions`,
@@ -92,6 +97,7 @@ export default function InRound({
         );
         if (active) {
           setSession(newSession);
+          setStreak(0);
           setQuestion(firstQuestion);
           startTimer(firstQuestion);
         }
@@ -104,7 +110,7 @@ export default function InRound({
     return () => {
       active = false;
     };
-  }, [questionCount, questionTypes]);
+  }, [questionCount, questionTypes, isMultiplayer]);
 
   const choose = useCallback(
     async (index: number | null) => {
@@ -133,16 +139,14 @@ export default function InRound({
             : "normal",
         );
 
-        const newStreak = checked.isCorrect ? streak + 1 : 0;
-        setStreak(newStreak);
-        setBestStreak((previous) => Math.max(previous, newStreak));
+        setStreak(checked.currentStreak);
       } catch (e) {
         setError(String(e));
       } finally {
         setBusy(false);
       }
     },
-    [session, question, answer, busy, secondsLeft, streak],
+    [session, question, answer, busy, secondsLeft],
   );
 
   useEffect(() => {
@@ -219,8 +223,10 @@ export default function InRound({
               {result.correctAnswers} / {result.totalQuestions}
             </strong>
           </p>
-          <h3 className="acc-result-points">Iš viso taškų: {result.totalPoints}</h3>
-          <p>🔥 Geriausia teisingų atsakymų serija: {bestStreak}</p>
+          <h3 className="acc-result-points">
+            Iš viso taškų: {result.totalPoints}
+          </h3>
+          <p>🔥 Geriausia teisingų atsakymų serija: {result.bestStreak}</p>
           <p>
             {result.saved
               ? "Rezultatas išsaugotas tavo profilyje."

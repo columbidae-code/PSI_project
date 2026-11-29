@@ -50,6 +50,13 @@ namespace beveikZinojau.lt.Scoring
             userStats.CorrectAnswers += results.CorrectAnswers;
             userStats.TotalAnswerTimeSeconds += results.TotalAnswerTimeSeconds;
 
+            if (results.BestStreak is int bestStreak)
+            {
+                userStats.BestStreak = Math.Max(
+                    userStats.BestStreak ?? 0,
+                    bestStreak
+                );
+            }
 
             await _context.SaveChangesAsync();
         }

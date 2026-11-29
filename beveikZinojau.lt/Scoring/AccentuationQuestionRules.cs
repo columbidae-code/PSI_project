@@ -4,7 +4,7 @@ namespace beveikZinojau.lt.Scoring;
 
 public static class AccentuationQuestionRules
 {
-    public const string CategoryName = "Accentuation";
+    public const string CategoryName = "Kirčiavimas";
     public const double DefaultTimeLimitSeconds = 30.0;
 
     public static DifficultyLevel GetDifficultyForLevel(int level) => level switch

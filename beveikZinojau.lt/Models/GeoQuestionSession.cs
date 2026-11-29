@@ -16,14 +16,17 @@ namespace beveikZinojau.lt.Models
         public int QuestionCount { get; }
         public IReadOnlyList<string> QuestionTypes { get; }
         public string? UserId { get; }
+        public bool? IsMultiplayer { get; }
         public GeoQuestionSession(
             int questionCount,
             List<string> questionTypes,
-            string? userId)
+            string? userId,
+            bool? isMultiplayer = null)
         {
             QuestionCount = questionCount;
             QuestionTypes = Array.AsReadOnly(questionTypes.ToArray());
             UserId = userId;
+            IsMultiplayer = isMultiplayer;
         }
 
         public bool TryRecordQuestion(
@@ -67,12 +70,17 @@ namespace beveikZinojau.lt.Models
 
         public int RecordAnswer(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
         {
+            return RecordAnswerWithStats(playerId, isCorrect, points, answerTimeSeconds).Points;
+        }
+
+        public PlayerStats RecordAnswerWithStats(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
+        {
             lock (sync)
             {
                 PlayerProgress progress = players[playerId];
                 progress.RecordAnswer(isCorrect, points, answerTimeSeconds);
 
-                return progress.Points;
+                return PlayerStats.FromProgress(progress);
             }
         }
 
@@ -83,11 +91,7 @@ namespace beveikZinojau.lt.Models
                 if (!players.TryGetValue(playerId, out var progress))
                     return null;
 
-                return new PlayerStats(
-                    progress.AnsweredQuestions,
-                    progress.CorrectAnswers,
-                    progress.Points,
-                    progress.TotalAnswerTimeSeconds);
+                return PlayerStats.FromProgress(progress);
             }
         }
         //True only for the first caller

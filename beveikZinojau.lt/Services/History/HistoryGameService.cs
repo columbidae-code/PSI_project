@@ -54,7 +54,8 @@ public class HistoryGameService
             scope: scope,
             period: period,
             difficulty: request.Difficulty,
-            userId: userId
+            userId: userId,
+            isMultiplayer: request.IsMultiplayer
         );
 
         Guid sessionId = sessions.Add(session);
@@ -131,7 +132,7 @@ public class HistoryGameService
         return (null, false);
     }
 
-    public (HistoryAnswerChecked? Answer, HistoryGameError Error) CheckAnswer( Guid sessionId, HistoryAnswerRequest request)
+    public (HistoryAnswerChecked? Answer, HistoryGameError Error) CheckAnswer(Guid sessionId, HistoryAnswerRequest request)
     {
         var (session, sessionError) = sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
         if (session is null) return (null, sessionError);
@@ -139,7 +140,7 @@ public class HistoryGameService
         if (!session.HasPlayer(request.PlayerId))
             return (null, HistoryGameError.PlayerNotFound);
 
-        var (question,questionError) = questions.GetOrError(request.QuestionId, HistoryGameError.QuestionNotFound);
+        var (question, questionError) = questions.GetOrError(request.QuestionId, HistoryGameError.QuestionNotFound);
         if (question is null) return (null, questionError);
 
         if (question.SessionId != sessionId)
@@ -166,7 +167,7 @@ public class HistoryGameService
             new AnswerTiming(answerSeconds, rule.TimeLimitSeconds)
         );
 
-        int totalPoints = session.RecordAnswer(
+        var progress = session.RecordAnswerWithStats(
             request.PlayerId,
             isCorrect,
             pointsEarned,
@@ -178,7 +179,16 @@ public class HistoryGameService
             .ToList();
 
         return (
-            new HistoryAnswerChecked(isCorrect, revealed, pointsEarned, totalPoints),
+            new HistoryAnswerChecked(
+                isCorrect,
+                revealed,
+                pointsEarned,
+                progress.Points
+            )
+            {
+                CurrentStreak = progress.CurrentStreak,
+                BestStreak = progress.BestStreak
+            },
             HistoryGameError.None
         );
     }
@@ -186,9 +196,9 @@ public class HistoryGameService
     public async Task<(HistoryGameResult? Result, HistoryGameError Error)> GetResultAsync(Guid sessionId, Guid playerId)
     {
         var (session, sessionError) = sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
-        if (session is null) return (null,sessionError);
+        if (session is null) return (null, sessionError);
 
-        var stats = session.GetPlayerStats(playerId);
+        var stats = session.GetProgressStats(playerId);
 
         if (stats is null)
             return (null, HistoryGameError.PlayerNotFound);
@@ -213,7 +223,9 @@ public class HistoryGameService
                     Score = points,
                     QuestionsAnswered = answered,
                     CorrectAnswers = correct,
-                    TotalAnswerTimeSeconds = totalSeconds
+                    TotalAnswerTimeSeconds = totalSeconds,
+                    BestStreak = stats.Value.BestStreak,
+                    IsMultiplayer = session.IsMultiplayer
                 });
             }
             catch
@@ -234,7 +246,10 @@ public class HistoryGameService
             accuracy,
             points,
             session.UserId is not null
-        );
+        )
+        {
+            BestStreak = stats.Value.BestStreak
+        };
 
         return (result, HistoryGameError.None);
     }

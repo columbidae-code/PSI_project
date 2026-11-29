@@ -9,5 +9,9 @@ namespace beveikZinojau.lt.Services.MathGame.MathRecords
     int CorrectAnswer,
     int PointsEarned,
     int TotalPoints
-);
+)
+    {
+        public int CurrentStreak { get; init; }
+        public int BestStreak { get; init; }
+    }
 }

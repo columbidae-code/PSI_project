@@ -218,6 +218,9 @@ namespace beveikZinojau.lt.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("BestStreak")
+                        .HasColumnType("integer");
+
                     b.Property<int>("CategoryId")
                         .HasColumnType("integer");
 
@@ -226,6 +229,9 @@ namespace beveikZinojau.lt.Migrations
 
                     b.Property<int>("Difficulty")
                         .HasColumnType("integer");
+
+                    b.Property<bool?>("IsMultiplayer")
+                        .HasColumnType("boolean");
 
                     b.Property<DateTime>("PlayedAt")
                         .HasColumnType("timestamp with time zone");
@@ -361,6 +367,9 @@ namespace beveikZinojau.lt.Migrations
                         .HasColumnType("integer");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("BestStreak")
+                        .HasColumnType("integer");
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("integer");

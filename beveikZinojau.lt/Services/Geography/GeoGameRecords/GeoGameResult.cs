@@ -8,5 +8,8 @@ namespace beveikZinojau.lt.Services.Geography.GeoGameRecords
         double AccuracyPercent,
         int TotalPoints,
         bool Saved
-    );
+    )
+    {
+        public int BestStreak { get; init; }
+    }
 }

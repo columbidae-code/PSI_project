@@ -15,6 +15,8 @@ type Answer = {
   correctTimeline: RevealedCard[];
   pointsEarned: number;
   totalPoints: number;
+  currentStreak: number;
+  bestStreak: number;
 };
 type Result = {
   totalQuestions: number;
@@ -23,6 +25,7 @@ type Result = {
   accuracyPercent: number;
   totalPoints: number;
   saved: boolean;
+  bestStreak: number;
 };
 
 async function api<T>(url: string, data?: object): Promise<T> {
@@ -46,12 +49,14 @@ export default function HistoryInRound({
   scope,
   period,
   difficulty,
+  isMultiplayer = false,
   onBack,
 }: {
   questionCount: number;
   scope: string;
   period: string;
   difficulty: number;
+  isMultiplayer?: boolean;
   onBack: () => void;
 }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -63,6 +68,7 @@ export default function HistoryInRound({
   const [error, setError] = useState("");
   const [deadline, setDeadline] = useState(0);
   const [now, setNow] = useState(() => Date.now());
+  const [streak, setStreak] = useState(0);
   const timeoutSent = useRef<string | null>(null);
 
   useEffect(() => {
@@ -83,18 +89,23 @@ export default function HistoryInRound({
 
     async function start() {
       try {
-        const createdSession = await api<Session>("/api/historyquestions/session", {
-          questionCount,
-          scope,
-          period,
-          difficulty,
-        });
+        const createdSession = await api<Session>(
+          "/api/historyquestions/session",
+          {
+            questionCount,
+            scope,
+            period,
+            difficulty,
+            isMultiplayer,
+          },
+        );
         const firstQuestion = await api<Question>(
           `/api/historyquestions/session/${createdSession.sessionId}/questions`,
           {},
         );
         if (active) {
           setSession(createdSession);
+          setStreak(0);
           setQuestion(firstQuestion);
           setOrderedCards(firstQuestion.cards);
           startTimer(firstQuestion);
@@ -108,7 +119,7 @@ export default function HistoryInRound({
     return () => {
       active = false;
     };
-  }, [questionCount, scope, period, difficulty]);
+  }, [questionCount, scope, period, difficulty, isMultiplayer]);
 
   const submit = useCallback(async () => {
     if (!session || !question || answer || busy) return;
@@ -125,6 +136,7 @@ export default function HistoryInRound({
         },
       );
       setAnswer(checked);
+      setStreak(checked.currentStreak);
     } catch (caught) {
       setError(String(caught));
     } finally {
@@ -133,7 +145,8 @@ export default function HistoryInRound({
   }, [session, question, answer, busy, orderedCards]);
 
   useEffect(() => {
-    if (!question || answer || busy || deadline === 0 || secondsLeft > 0) return;
+    if (!question || answer || busy || deadline === 0 || secondsLeft > 0)
+      return;
     if (timeoutSent.current === question.questionId) return;
 
     timeoutSent.current = question.questionId;
@@ -162,7 +175,11 @@ export default function HistoryInRound({
     try {
       const sessionUrl = `/api/historyquestions/session/${session.sessionId}`;
       if (question.questionNumber === question.totalQuestions) {
-        setResult(await api<Result>(`${sessionUrl}/result?playerId=${session.playerId}`));
+        setResult(
+          await api<Result>(
+            `${sessionUrl}/result?playerId=${session.playerId}`,
+          ),
+        );
       } else {
         const nextQuestion = await api<Question>(`${sessionUrl}/questions`, {});
         setQuestion(nextQuestion);
@@ -192,6 +209,7 @@ export default function HistoryInRound({
           </h2>
           <p>Taiklumas: {result.accuracyPercent}%</p>
           <h3>Taškai: {result.totalPoints}</h3>
+          <p>🔥 Geriausia teisingų atsakymų serija: {result.bestStreak}</p>
           <p>
             {result.saved
               ? "Rezultatas išsaugotas tavo profilyje."
@@ -202,12 +220,15 @@ export default function HistoryInRound({
       ) : question ? (
         <section className="history-question">
           <h2>
-            Istorijos laiko juosta: {question.questionNumber}/{question.totalQuestions}
+            Istorijos laiko juosta: {question.questionNumber}/
+            {question.totalQuestions}
           </h2>
           <p>
             Išdėstyk įvykius nuo seniausio iki naujausio. Liko {secondsLeft} s.
             {answer && ` Taškai: ${answer.totalPoints}`}
           </p>
+
+          {streak >= 3 && <p>🔥 {streak} teisingi atsakymai iš eilės!</p>}
 
           <ol className="history-timeline">
             {orderedCards.map((card, index) => {
@@ -228,7 +249,9 @@ export default function HistoryInRound({
                   <span className="history-card-number">{index + 1}</span>
                   <span className="history-card-title">{card.title}</span>
                   {revealed && (
-                    <span className="history-card-date">{revealed.displayDate}</span>
+                    <span className="history-card-date">
+                      {revealed.displayDate}
+                    </span>
                   )}
                   {!answer && (
                     <span className="history-card-controls">
@@ -242,7 +265,9 @@ export default function HistoryInRound({
                       <button
                         aria-label={`Perkelti „${card.title}“ žemiau`}
                         disabled={
-                          busy || index === orderedCards.length - 1 || secondsLeft === 0
+                          busy ||
+                          index === orderedCards.length - 1 ||
+                          secondsLeft === 0
                         }
                         onClick={() => moveCard(index, 1)}
                       >
@@ -281,7 +306,9 @@ export default function HistoryInRound({
           )}
         </section>
       ) : error ? (
-        <button disabled={busy} onClick={onBack}>Grįžti į nustatymus</button>
+        <button disabled={busy} onClick={onBack}>
+          Grįžti į nustatymus
+        </button>
       ) : (
         <p>Kraunama...</p>
       )}

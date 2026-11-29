@@ -23,7 +23,7 @@ public class GeoAnswerService
         this.scoring = scoring;
     }
 
-    public (GeoAnswerChecked? Answer, GeoGameError Error)CheckAnswer(Guid sessionId, GeoAnswerRequest request)
+    public (GeoAnswerChecked? Answer, GeoGameError Error) CheckAnswer(Guid sessionId, GeoAnswerRequest request)
     {
         var session = sessions.GetSession(sessionId);
 
@@ -34,7 +34,7 @@ public class GeoAnswerService
             return (null, GeoGameError.PlayerNotFound);
 
         var (question, questionError) = questions.GetOrError(request.QuestionId, GeoGameError.QuestionNotFound);
-        if(question is null) return(null, questionError);
+        if (question is null) return (null, questionError);
 
         if (question.SessionId != sessionId)
             return (null, GeoGameError.WrongSession);
@@ -61,16 +61,22 @@ public class GeoAnswerService
             new AnswerTiming(answerSeconds, rule.TimeLimitSeconds)
         );
 
-        int totalPoints = session.RecordAnswer(
+        var progress = session.RecordAnswerWithStats(
             request.PlayerId,
             isCorrect,
             pointsEarned,
             answerSeconds
         );
 
-        return (
-            new GeoAnswerChecked(isCorrect, question.CorrectOptionIndex, pointsEarned, totalPoints),
-            GeoGameError.None
-        );
+        return (new GeoAnswerChecked(
+        isCorrect,
+        question.CorrectOptionIndex,
+        pointsEarned,
+        progress.Points)
+        {
+            CurrentStreak = progress.CurrentStreak,
+            BestStreak = progress.BestStreak
+        },
+        GeoGameError.None);
     }
 }
