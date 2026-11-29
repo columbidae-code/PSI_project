@@ -6,14 +6,14 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 
-public class AccentuationQuestionService
+public class AccentuationQuestionService : IAccentuationQuestionService
 {
-    private readonly AccentuationSessionService _sessions;
+    private readonly IAccentuationSessionService _sessions;
     private readonly IAccentuationRepository _repository;
     private readonly CacheStore<StoredAccentuationQuestion> _questions;
 
     public AccentuationQuestionService(
-        AccentuationSessionService sessions,
+        IAccentuationSessionService sessions,
         IAccentuationRepository repository,
         IMemoryCache cache)
     {

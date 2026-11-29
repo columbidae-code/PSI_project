@@ -15,15 +15,15 @@ using System.Text;
 namespace beveikZinojau.lt.Services.MathGame
 {
 
-    public class MathGameService
+    public class MathGameService : IMathGameService
     {
         private readonly CacheStore<GameSession<GeoQuestionKey, string>> _sessions;
         private readonly CacheStore<StoredMathQuestion> _questions;
         private readonly MathQuestionGenerator _generator;
-        private readonly ScoringCalculator _scoring;
-        private readonly StatsTracker _statsTracker;
+        private readonly IScoringCalculator _scoring;
+        private readonly IStatsTracker _statsTracker;
 
-        public MathGameService(IMemoryCache cache, MathQuestionGenerator generator, ScoringCalculator scoring, StatsTracker statsTracker)
+        public MathGameService(IMemoryCache cache, MathQuestionGenerator generator, IScoringCalculator scoring, IStatsTracker statsTracker)
         {
             _sessions = new(cache, "math-session");
             _questions = new(cache, "math-question");
@@ -46,7 +46,7 @@ namespace beveikZinojau.lt.Services.MathGame
             {
                 return (null, "Select at least one operation.");
             }
-            if (selectedTypes.Any(type => !MathQuestionGenerator.IsSupported(type)))
+            if (selectedTypes.Any(type => !_generator.IsSupported(type)))
             {
 
                 return (null, "Unknown operation selected.");

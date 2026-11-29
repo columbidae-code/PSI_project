@@ -7,23 +7,23 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoAnswerService
+public class GeoAnswerService : IGeoAnswerService
 {
-    private readonly GeoSessionService _sessions;
+    private readonly IGeoSessionService _sessions;
     private readonly CacheStore<StoredGeoQuestion> _questions;
-    private readonly ScoringCalculator _scoring;
+    private readonly IScoringCalculator _scoring;
 
     public GeoAnswerService(
-        GeoSessionService sessions,
+        IGeoSessionService sessions,
         IMemoryCache cache,
-        ScoringCalculator scoring)
+        IScoringCalculator scoring)
     {
         _sessions = sessions;
         _questions = new(cache, "geo-question");
         _scoring = scoring;
     }
 
-    public (GeoAnswerChecked? Answer, GeoGameError Error)CheckAnswer(Guid sessionId, GeoAnswerRequest request)
+    public (GeoAnswerChecked? Answer, GeoGameError Error) CheckAnswer(Guid sessionId, GeoAnswerRequest request)
     {
         var session = _sessions.GetSession(sessionId);
 
@@ -34,7 +34,7 @@ public class GeoAnswerService
             return (null, GeoGameError.PlayerNotFound);
 
         var (question, questionError) = _questions.GetOrError(request.QuestionId, GeoGameError.QuestionNotFound);
-        if(question is null) return(null, questionError);
+        if (question is null) return (null, questionError);
 
         if (question.SessionId != sessionId)
             return (null, GeoGameError.WrongSession);

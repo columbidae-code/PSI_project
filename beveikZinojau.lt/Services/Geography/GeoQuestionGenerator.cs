@@ -3,10 +3,10 @@ using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public sealed class GeoQuestionGenerator
+public sealed class GeoQuestionGenerator : IGeoQuestionGenerator
 {
     public IEnumerable<GeneratedGeoQuestion> GenerateCandidates(IReadOnlyList<string> questionTypes, IReadOnlyList<Country> countries)
-    {   
+    {
         string[] shuffledTypes = questionTypes.ToArray();
         Random.Shared.Shuffle(shuffledTypes);
 
@@ -93,7 +93,7 @@ public sealed class GeoQuestionGenerator
     private static void AddAnswerOptions(
         List<string> answers, IEnumerable<Country> candidates, string type)
     {
-        
+
         Country[] shuffled = candidates.ToArray();
         Random.Shared.Shuffle(shuffled);
 

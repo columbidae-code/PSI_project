@@ -5,14 +5,14 @@ using beveikZinojau.lt.Services.Accentuation.AccentuationGameRecords;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 
-public class AccentuationResultService
+public class AccentuationResultService : IAccentuationResultService
 {
-    private readonly AccentuationSessionService _sessions;
-    private readonly StatsTracker _statsTracker;
+    private readonly IAccentuationSessionService _sessions;
+    private readonly IStatsTracker _statsTracker;
 
     public AccentuationResultService(
-        AccentuationSessionService sessions,
-        StatsTracker statsTracker)
+        IAccentuationSessionService sessions,
+        IStatsTracker statsTracker)
     {
         _sessions = sessions;
         _statsTracker = statsTracker;

@@ -12,20 +12,20 @@ namespace beveikZinojau.lt.Services.History;
 
 
 
-public class HistoryGameService
+public class HistoryGameService : IHistoryGameService
 {
     private readonly CacheStore<HistorySession> _sessions;
     private readonly CacheStore<StoredHistoryQuestion> _questions;
-    private readonly HistoryQuestionGenerator _generator;
-    private readonly ScoringCalculator _scoring;
-    private readonly StatsTracker _statsTracker;
+    private readonly IHistoryQuestionGenerator _generator;
+    private readonly IScoringCalculator _scoring;
+    private readonly IStatsTracker _statsTracker;
     private readonly IHistoryRepository _repository;
 
     public HistoryGameService(
         IMemoryCache cache,
-        HistoryQuestionGenerator generator,
-        ScoringCalculator scoring,
-        StatsTracker statsTracker,
+        IHistoryQuestionGenerator generator,
+        IScoringCalculator scoring,
+        IStatsTracker statsTracker,
         IHistoryRepository repository)
     {
         _sessions = new(cache, "history-session");
@@ -131,7 +131,7 @@ public class HistoryGameService
         return (null, false);
     }
 
-    public (HistoryAnswerChecked? Answer, HistoryGameError Error) CheckAnswer( Guid sessionId, HistoryAnswerRequest request)
+    public (HistoryAnswerChecked? Answer, HistoryGameError Error) CheckAnswer(Guid sessionId, HistoryAnswerRequest request)
     {
         var (session, sessionError) = _sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
         if (session is null) return (null, sessionError);
@@ -139,7 +139,7 @@ public class HistoryGameService
         if (!session.HasPlayer(request.PlayerId))
             return (null, HistoryGameError.PlayerNotFound);
 
-        var (question,questionError) = _questions.GetOrError(request.QuestionId, HistoryGameError.QuestionNotFound);
+        var (question, questionError) = _questions.GetOrError(request.QuestionId, HistoryGameError.QuestionNotFound);
         if (question is null) return (null, questionError);
 
         if (question.SessionId != sessionId)
@@ -186,7 +186,7 @@ public class HistoryGameService
     public async Task<(HistoryGameResult? Result, HistoryGameError Error)> GetResultAsync(Guid sessionId, Guid playerId)
     {
         var (session, sessionError) = _sessions.GetOrError(sessionId, HistoryGameError.SessionNotFound);
-        if (session is null) return (null,sessionError);
+        if (session is null) return (null, sessionError);
 
         var stats = session.GetPlayerStats(playerId);
 

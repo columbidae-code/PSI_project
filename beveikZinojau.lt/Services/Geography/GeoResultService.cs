@@ -6,14 +6,14 @@ using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoResultService
+public class GeoResultService : IGeoResultService
 {
-    private readonly GeoSessionService _sessions;
-    private readonly StatsTracker _statsTracker;
+    private readonly IGeoSessionService _sessions;
+    private readonly IStatsTracker _statsTracker;
 
     public GeoResultService(
-        GeoSessionService sessions,
-        StatsTracker statsTracker)
+        IGeoSessionService sessions,
+        IStatsTracker statsTracker)
     {
         _sessions = sessions;
         _statsTracker = statsTracker;

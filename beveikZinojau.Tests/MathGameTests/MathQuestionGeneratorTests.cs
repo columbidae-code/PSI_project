@@ -9,6 +9,8 @@ namespace beveikZinojau.Tests.MathGameTests
 {
     public class MathQuestionGeneratorTests
     {
+        MathQuestionGenerator generator = new MathQuestionGenerator();
+
         public int Repeats = 200;
         [Theory]
         [InlineData("add")]
@@ -17,7 +19,7 @@ namespace beveikZinojau.Tests.MathGameTests
         [InlineData("div")]
         public void IsSupported_KnownType_ReturnsTrue(string type)
         {
-            Assert.True(MathQuestionGenerator.IsSupported(type));
+            Assert.True(generator.IsSupported(type));
         }
 
         [Theory]
@@ -27,7 +29,7 @@ namespace beveikZinojau.Tests.MathGameTests
         [InlineData(" add")]
         public void IsSupported_UnknownType_ReturnsFalse(string type)
         {
-            Assert.False(MathQuestionGenerator.IsSupported(type));
+            Assert.False(generator.IsSupported(type));
         }
         
         //Generator

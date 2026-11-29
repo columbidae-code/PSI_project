@@ -7,15 +7,15 @@ using beveikZinojau.lt.Exceptions;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoQuestionService
+public class GeoQuestionService : IGeoQuestionService
 {
 
-    private readonly GeoSessionService _sessions;
+    private readonly IGeoSessionService _sessions;
     private readonly GeoQuestionGenerator _generator;
     private readonly CacheStore<StoredGeoQuestion> _questions;
     private readonly ICountryRepository _countryRepository;
     public GeoQuestionService(
-        GeoSessionService sessions,
+        IGeoSessionService sessions,
         GeoQuestionGenerator generator,
         IMemoryCache cache,
         ICountryRepository countryRepository)

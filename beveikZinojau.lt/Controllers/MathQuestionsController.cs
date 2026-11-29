@@ -17,9 +17,10 @@ namespace beveikZinojau.lt.Controllers
     [ApiController, Route("api/mathquestions")]
     public class MathQuestionsController : ControllerBase
     {
-        private readonly MathGameService _gameService;
+        private readonly IMathGameService _gameService;
 
-        public MathQuestionsController(MathGameService gameService)
+
+        public MathQuestionsController(IMathGameService gameService)
         {
             _gameService = gameService;
         }

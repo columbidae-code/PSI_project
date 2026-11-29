@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Scoring
 {
-    public class StatsTracker
+    public class StatsTracker : IStatsTracker
     {
         private readonly AppDbContext _context;
         public StatsTracker(AppDbContext context)

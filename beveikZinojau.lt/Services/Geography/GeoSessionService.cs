@@ -4,7 +4,7 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace beveikZinojau.lt.Services.Geography;
 
-public class GeoSessionService
+public class GeoSessionService : IGeoSessionService
 {
     private readonly IMemoryCache _cache;
 
