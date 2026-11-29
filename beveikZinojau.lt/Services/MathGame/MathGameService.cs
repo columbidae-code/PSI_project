@@ -17,20 +17,20 @@ namespace beveikZinojau.lt.Services.MathGame
 
     public class MathGameService
     {
-        private readonly CacheStore<GameSession<GeoQuestionKey, string>> sessions;
-        private readonly CacheStore<StoredMathQuestion> questions;
-        private readonly MathQuestionGenerator generator;
-        private readonly ScoringCalculator scoring;
-        private readonly StatsTracker statsTracker;
+        private readonly CacheStore<GameSession<GeoQuestionKey, string>> _sessions;
+        private readonly CacheStore<StoredMathQuestion> _questions;
+        private readonly MathQuestionGenerator _generator;
+        private readonly ScoringCalculator _scoring;
+        private readonly StatsTracker _statsTracker;
 
         public MathGameService(IMemoryCache cache, MathQuestionGenerator generator, ScoringCalculator scoring, StatsTracker statsTracker)
         {
-            sessions = new(cache, "math-session");
-            questions = new(cache, "math-question");
+            _sessions = new(cache, "math-session");
+            _questions = new(cache, "math-question");
 
-            this.generator = generator;
-            this.scoring = scoring;
-            this.statsTracker = statsTracker;
+            _generator = generator;
+            _scoring = scoring;
+            _statsTracker = statsTracker;
         }
         public (GeoSessionCreated? Session, string? Error) CreateSession(GeoSessionCreateRequest request, string? userId = null)
         {
@@ -54,7 +54,7 @@ namespace beveikZinojau.lt.Services.MathGame
 
             GameSession<GeoQuestionKey, string> session = new(request.QuestionCount, selectedTypes, userId);
 
-            Guid sessionId = sessions.Add(session);
+            Guid sessionId = _sessions.Add(session);
 
             Guid playerId = session.AddPlayer();
 
@@ -67,7 +67,7 @@ namespace beveikZinojau.lt.Services.MathGame
 
         public (MathQuestionIssued? Question, bool SessionMissing) GetQuestion(Guid sessionId)
         {
-            var session = sessions.Get(sessionId);
+            var session = _sessions.Get(sessionId);
             if (session is null) return (null, true);
 
             if (session.IsFull)
@@ -77,7 +77,7 @@ namespace beveikZinojau.lt.Services.MathGame
 
             for (int attempt = 0; attempt < 200; attempt++)
             {
-                GeneratedMathQuestion generated = generator.Generate(session.Categories);
+                GeneratedMathQuestion generated = _generator.Generate(session.Categories);
 
                 if (!session.TryRecordQuestion(generated.Key, out int number))
                 {
@@ -94,7 +94,7 @@ namespace beveikZinojau.lt.Services.MathGame
                     QuestionType = generated.QuestionType,
                     CorrectAnswer = generated.CorrectAnswer
                 };
-                Guid questionId = questions.Add(stored);
+                Guid questionId = _questions.Add(stored);
 
                 MathQuestionIssued question = new(
                     questionId,
@@ -112,13 +112,13 @@ namespace beveikZinojau.lt.Services.MathGame
 
         public (MathAnswerChecked? Answer, MathGameError Error) CheckAnswer(Guid sessionId, MathAnswerRequest request)
         {
-            var (session, sessionError) = sessions.GetOrError(sessionId, MathGameError.SessionNotFound);
+            var (session, sessionError) = _sessions.GetOrError(sessionId, MathGameError.SessionNotFound);
             if (session is null) return (null, sessionError);
 
             if (!session.HasPlayer(request.PlayerId))
                 return (null, MathGameError.PlayerNotFound);
 
-            var (question, questionError) = questions.GetOrError(request.QuestionId, MathGameError.QuestionNotFound);
+            var (question, questionError) = _questions.GetOrError(request.QuestionId, MathGameError.QuestionNotFound);
             if (question is null) return (null, questionError);
 
             if (question.SessionId != sessionId)
@@ -146,7 +146,7 @@ namespace beveikZinojau.lt.Services.MathGame
                 return (null, MathGameError.AlreadyAnswered);
 
 
-            int pointsEarned = scoring.Calculate(
+            int pointsEarned = _scoring.Calculate(
                 isCorrect,
                 rule.Difficulty,
                 new AnswerTiming(answerSeconds, rule.TimeLimitSeconds));
@@ -163,7 +163,7 @@ namespace beveikZinojau.lt.Services.MathGame
         public async Task<(GeoGameResult? Result, MathGameError Error)>
             GetResultAsync(Guid sessionId, Guid playerId)
         {
-            var (session, sessionError) = sessions.GetOrError(sessionId, MathGameError.SessionNotFound);
+            var (session, sessionError) = _sessions.GetOrError(sessionId, MathGameError.SessionNotFound);
             if (session is null) return (null, sessionError);
 
             var stats = session.GetPlayerStats(playerId);
@@ -180,10 +180,10 @@ namespace beveikZinojau.lt.Services.MathGame
             {
                 try
                 {
-                    int categoryId = await statsTracker.GetOrCreateCategoryIdAsync(
+                    int categoryId = await _statsTracker.GetOrCreateCategoryIdAsync(
                         MathQuestionRules.CategoryName);
 
-                    await statsTracker.RecordGameAsync(new AppGameResults
+                    await _statsTracker.RecordGameAsync(new AppGameResults
                     {
                         UserId = session.UserId,
                         CategoryId = categoryId,

@@ -9,23 +9,23 @@ namespace beveikZinojau.lt.Services.Geography;
 
 public class GeoAnswerService
 {
-    private readonly GeoSessionService sessions;
-    private readonly CacheStore<StoredGeoQuestion> questions;
-    private readonly ScoringCalculator scoring;
+    private readonly GeoSessionService _sessions;
+    private readonly CacheStore<StoredGeoQuestion> _questions;
+    private readonly ScoringCalculator _scoring;
 
     public GeoAnswerService(
         GeoSessionService sessions,
         IMemoryCache cache,
         ScoringCalculator scoring)
     {
-        this.sessions = sessions;
-        questions = new(cache, "geo-question");
-        this.scoring = scoring;
+        _sessions = sessions;
+        _questions = new(cache, "geo-question");
+        _scoring = scoring;
     }
 
     public (GeoAnswerChecked? Answer, GeoGameError Error)CheckAnswer(Guid sessionId, GeoAnswerRequest request)
     {
-        var session = sessions.GetSession(sessionId);
+        var session = _sessions.GetSession(sessionId);
 
         if (session is null)
             return (null, GeoGameError.SessionNotFound);
@@ -33,7 +33,7 @@ public class GeoAnswerService
         if (!session.HasPlayer(request.PlayerId))
             return (null, GeoGameError.PlayerNotFound);
 
-        var (question, questionError) = questions.GetOrError(request.QuestionId, GeoGameError.QuestionNotFound);
+        var (question, questionError) = _questions.GetOrError(request.QuestionId, GeoGameError.QuestionNotFound);
         if(question is null) return(null, questionError);
 
         if (question.SessionId != sessionId)
@@ -55,7 +55,7 @@ public class GeoAnswerService
             return (null, GeoGameError.AlreadyAnswered);
         }
 
-        int pointsEarned = scoring.Calculate(
+        int pointsEarned = _scoring.Calculate(
             isCorrect,
             rule.Difficulty,
             new AnswerTiming(answerSeconds, rule.TimeLimitSeconds)

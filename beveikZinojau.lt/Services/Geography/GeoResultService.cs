@@ -8,21 +8,21 @@ namespace beveikZinojau.lt.Services.Geography;
 
 public class GeoResultService
 {
-    private readonly GeoSessionService sessions;
-    private readonly StatsTracker statsTracker;
+    private readonly GeoSessionService _sessions;
+    private readonly StatsTracker _statsTracker;
 
     public GeoResultService(
         GeoSessionService sessions,
         StatsTracker statsTracker)
     {
-        this.sessions = sessions;
-        this.statsTracker = statsTracker;
+        _sessions = sessions;
+        _statsTracker = statsTracker;
     }
 
     public async Task<(GeoGameResult? Result, GeoGameError Error)>
     GetResultAsync(Guid sessionId, Guid playerId)
     {
-        var session = sessions.GetSession(sessionId);
+        var session = _sessions.GetSession(sessionId);
 
         if (session is null)
             return (null, GeoGameError.SessionNotFound);
@@ -40,10 +40,10 @@ public class GeoResultService
         {
             try
             {
-                int categoryId = await statsTracker.GetOrCreateCategoryIdAsync(
+                int categoryId = await _statsTracker.GetOrCreateCategoryIdAsync(
                     GeoQuestionRules.CategoryName);
 
-                await statsTracker.RecordGameAsync(new AppGameResults
+                await _statsTracker.RecordGameAsync(new AppGameResults
                 {
                     UserId = session.UserId,
                     CategoryId = categoryId,

@@ -6,7 +6,7 @@ namespace beveikZinojau.lt.Services.Geography;
 
 public class GeoSessionService
 {
-    private readonly IMemoryCache cache;
+    private readonly IMemoryCache _cache;
 
     private static readonly HashSet<string> SupportedQuestionTypes = new()
     {
@@ -19,7 +19,7 @@ public class GeoSessionService
 
     public GeoSessionService(IMemoryCache cache)
     {
-        this.cache = cache;
+        _cache = cache;
     }
 
     public (GeoSessionCreated? Session, string? Error)
@@ -48,7 +48,7 @@ public class GeoSessionService
             userId: userId
         );
 
-        cache.Set(
+        _cache.Set(
             $"geo-session:{sessionId}",
             session,
             TimeSpan.FromMinutes(30)
@@ -66,7 +66,7 @@ public class GeoSessionService
 
     public GameSession<GeoQuestionKey, string>? GetSession(Guid sessionId)
     {
-        cache.TryGetValue<GameSession<GeoQuestionKey, string>>(
+        _cache.TryGetValue<GameSession<GeoQuestionKey, string>>(
             $"geo-session:{sessionId}", out var session);
 
         return session;

@@ -13,6 +13,6 @@ public class AccentuationSession : GameSession<string, int>
 
     public int NextRandom()
     {
-        lock (sync) { return rng.Next(); }
+        lock (_sync) { return rng.Next(); }
     }
 }
