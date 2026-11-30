@@ -13,16 +13,16 @@ namespace beveikZinojau.lt.Controllers
     [ApiController, Route("api/geoquestions")]
     public class GeoQuestionsController : ControllerBase
     {
-        private readonly GeoSessionService _sessionService;
-        private readonly GeoQuestionService _questionService;
-        private readonly GeoAnswerService _answerService;
-        private readonly GeoResultService _resultService;
+        private readonly IGeoSessionService _sessionService;
+        private readonly IGeoQuestionService _questionService;
+        private readonly IGeoAnswerService _answerService;
+        private readonly IGeoResultService _resultService;
 
         public GeoQuestionsController(
-            GeoSessionService sessionService,
-            GeoQuestionService questionService,
-            GeoAnswerService answerService,
-            GeoResultService resultService)
+            IGeoSessionService sessionService,
+            IGeoQuestionService questionService,
+            IGeoAnswerService answerService,
+            IGeoResultService resultService)
         {
             _sessionService = sessionService;
             _questionService = questionService;

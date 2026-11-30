@@ -15,10 +15,10 @@ namespace beveikZinojau.lt.Controllers
     public class AuthController : ControllerBase
     {
 
-        private AuthService _authenticationService;
+        private IAuthService _authenticationService;
 
 
-        public AuthController(AuthService service)
+        public AuthController(IAuthService service)
         {
             _authenticationService = service;
         }
