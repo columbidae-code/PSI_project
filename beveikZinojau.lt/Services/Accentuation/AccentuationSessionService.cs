@@ -33,7 +33,8 @@ public class AccentuationSessionService : IAccentuationSessionService
             questionCount: request.QuestionCount,
             levels: selectedLevels,
             userId: userId,
-            seed: request.Seed
+            seed: request.Seed,
+            isMultiplayer: request.IsMultiplayer
         );
 
         Guid sessionId = _sessions.Add(session);

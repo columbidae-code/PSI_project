@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -15,14 +15,13 @@ namespace beveikZinojau.lt.Models
         private int generatedQuestions = 0;
         public int QuestionCount { get; }
         public string? UserId { get; }
+        public bool? IsMultiplayer { get; }
 
-
-
-
-        public GameSession(int questionCount, string? userId)
+        public GameSession(int questionCount, string? userId, bool? isMultiplayer = null)
         {
             QuestionCount = questionCount;
             UserId = userId;
+            IsMultiplayer = isMultiplayer;
         }
 
         public bool TryRecordQuestion(
@@ -66,12 +65,17 @@ namespace beveikZinojau.lt.Models
 
         public int RecordAnswer(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
         {
+            return RecordAnswerWithStats(playerId, isCorrect, points, answerTimeSeconds).Points;
+        }
+
+        public PlayerStats RecordAnswerWithStats(Guid playerId, bool isCorrect, int points, double answerTimeSeconds)
+        {
             lock (_sync)
             {
                 PlayerProgress progress = players[playerId];
                 progress.RecordAnswer(isCorrect, points, answerTimeSeconds);
 
-                return progress.Points;
+                return PlayerStats.FromProgress(progress);
             }
         }
 
@@ -82,11 +86,7 @@ namespace beveikZinojau.lt.Models
                 if (!players.TryGetValue(playerId, out var progress))
                     return null;
 
-                return new PlayerStats(
-                    progress.AnsweredQuestions,
-                    progress.CorrectAnswers,
-                    progress.Points,
-                    progress.TotalAnswerTimeSeconds);
+                return PlayerStats.FromProgress(progress);
             }
         }
 
@@ -134,7 +134,8 @@ namespace beveikZinojau.lt.Models
         where TKey : notnull, IEquatable<TKey>
     {
         public IReadOnlyList<TCategory> Categories { get; }
-        public GameSession(int questionCount, IEnumerable<TCategory> categories, string? userId) : base(questionCount, userId)
+        public GameSession(int questionCount, IEnumerable<TCategory> categories, string? userId, bool? isMultiplayer = null)
+            : base(questionCount, userId, isMultiplayer)
         {
             ArgumentNullException.ThrowIfNull(categories);
             Categories = Array.AsReadOnly(categories.ToArray());

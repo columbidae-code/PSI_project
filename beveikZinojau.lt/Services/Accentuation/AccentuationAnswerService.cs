@@ -102,7 +102,7 @@ public class AccentuationAnswerService : IAccentuationAnswerService
             pointsEarned = fullPoints / 2;
         }
 
-        int totalPoints = session.RecordAnswer(request.PlayerId, isCorrect, pointsEarned, answerSeconds);
+        var progress = session.RecordAnswerWithStats(request.PlayerId, isCorrect, pointsEarned, answerSeconds);
 
         return (
             new AccentuationAnswerChecked(
@@ -113,8 +113,12 @@ public class AccentuationAnswerService : IAccentuationAnswerService
                 question.AccentedWord,
                 question.Rule,
                 pointsEarned,
-                totalPoints
-            ),
+                progress.Points
+            )
+            {
+                CurrentStreak = progress.CurrentStreak,
+                BestStreak = progress.BestStreak
+            },
             AccentuationGameError.None
         );
     }

@@ -52,7 +52,9 @@ public class GeoResultService : IGeoResultService
                     Score = points,
                     QuestionsAnswered = answered,
                     CorrectAnswers = correct,
-                    TotalAnswerTimeSeconds = totalSeconds
+                    TotalAnswerTimeSeconds = totalSeconds,
+                    BestStreak = stats.Value.BestStreak,
+                    IsMultiplayer = session.IsMultiplayer
                 });
             }
             catch
@@ -74,7 +76,10 @@ public class GeoResultService : IGeoResultService
             accuracy,
             points,
             session.UserId is not null
-        );
+        )
+        {
+            BestStreak = stats.Value.BestStreak
+        };
 
         return (result, GeoGameError.None);
     }

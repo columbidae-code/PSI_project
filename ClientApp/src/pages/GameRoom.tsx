@@ -94,7 +94,7 @@ function GameRoom({
             ? selectedTypes
             : category === "Istorija"
               ? [historyScope, historyPeriod]
-            : [];
+              : [];
       const levels =
         category === "Istorija" ? [historyDifficulty] : selectedLevels;
       await connection.invoke(
@@ -116,6 +116,7 @@ function GameRoom({
           questionCount={questionCount}
           levels={selectedLevels}
           seed={seed}
+          isMultiplayer={roomCode !== null}
           onBack={() => setPlaying(false)}
         />
       );
@@ -127,6 +128,7 @@ function GameRoom({
           apiPath="/api/mathquestions"
           questionCount={questionCount}
           questionTypes={selectedOperations}
+          isMultiplayer={roomCode !== null}
           onBack={() => setPlaying(false)}
         />
       );
@@ -139,6 +141,7 @@ function GameRoom({
           scope={historyScope}
           period={historyPeriod}
           difficulty={historyDifficulty}
+          isMultiplayer={roomCode !== null}
           onBack={() => setPlaying(false)}
         />
       );
@@ -148,6 +151,7 @@ function GameRoom({
       <InRound
         questionCount={questionCount}
         questionTypes={selectedTypes}
+        isMultiplayer={roomCode !== null}
         onBack={() => setPlaying(false)}
       />
     );

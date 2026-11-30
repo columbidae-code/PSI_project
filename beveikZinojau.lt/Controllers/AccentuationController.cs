@@ -53,7 +53,7 @@ public class AccentuationController : ControllerBase
                 return NotFound("Session not found or expired.");
 
             if (question is null)
-            return Conflict("Round finished or no unused questions remain.");
+                return Conflict("Round finished or no unused questions remain.");
 
             return Ok(question);
         }

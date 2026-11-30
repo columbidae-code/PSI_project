@@ -45,7 +45,8 @@ public class GeoSessionService : IGeoSessionService
         GameSession<GeoQuestionKey, string> session = new(
             questionCount: request.QuestionCount,
             categories: selectedTypes,
-            userId: userId
+            userId: userId,
+            isMultiplayer: request.IsMultiplayer
         );
 
         _cache.Set(

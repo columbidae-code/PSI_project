@@ -6,5 +6,6 @@ namespace beveikZinojau.lt.Models
         public int QuestionCount { get; set; }
 
         public List<string> QuestionTypes { get; set; } = new();
+        public bool? IsMultiplayer { get; set; }
     }
 }

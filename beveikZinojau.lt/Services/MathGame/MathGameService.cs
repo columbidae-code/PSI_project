@@ -1,4 +1,4 @@
-﻿using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data;
 using beveikZinojau.lt.Models;
 using beveikZinojau.lt.Scoring;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
@@ -52,7 +52,8 @@ namespace beveikZinojau.lt.Services.MathGame
                 return (null, "Unknown operation selected.");
             }
 
-            GameSession<GeoQuestionKey, string> session = new(request.QuestionCount, selectedTypes, userId);
+            GameSession<GeoQuestionKey, string> session = new(
+                request.QuestionCount, selectedTypes, userId, request.IsMultiplayer);
 
             Guid sessionId = _sessions.Add(session);
 
@@ -151,13 +152,22 @@ namespace beveikZinojau.lt.Services.MathGame
                 rule.Difficulty,
                 new AnswerTiming(answerSeconds, rule.TimeLimitSeconds));
 
-            int totalPoints = session.RecordAnswer(
+            var progress = session.RecordAnswerWithStats(
                 request.PlayerId, isCorrect, pointsEarned, answerSeconds);
 
             return (
-                new MathAnswerChecked(isCorrect, question.CorrectAnswer, pointsEarned, totalPoints),
-                MathGameError.None
-            );
+    new MathAnswerChecked(
+        isCorrect,
+        question.CorrectAnswer,
+        pointsEarned,
+        progress.Points
+        )
+    {
+        CurrentStreak = progress.CurrentStreak,
+        BestStreak = progress.BestStreak
+    },
+        MathGameError.None
+    );
         }
 
         public async Task<(GeoGameResult? Result, MathGameError Error)>
@@ -191,7 +201,9 @@ namespace beveikZinojau.lt.Services.MathGame
                         Score = points,
                         QuestionsAnswered = answered,
                         CorrectAnswers = correct,
-                        TotalAnswerTimeSeconds = totalSeconds
+                        TotalAnswerTimeSeconds = totalSeconds,
+                        BestStreak = stats.Value.BestStreak,
+                        IsMultiplayer = session.IsMultiplayer
                     });
                 }
                 catch
@@ -213,7 +225,10 @@ namespace beveikZinojau.lt.Services.MathGame
                 accuracy,
                 points,
                 session.UserId is not null
-            );
+            )
+            {
+                BestStreak = stats.Value.BestStreak
+            };
 
             return (result, MathGameError.None);
         }

@@ -61,16 +61,22 @@ public class GeoAnswerService : IGeoAnswerService
             new AnswerTiming(answerSeconds, rule.TimeLimitSeconds)
         );
 
-        int totalPoints = session.RecordAnswer(
+        var progress = session.RecordAnswerWithStats(
             request.PlayerId,
             isCorrect,
             pointsEarned,
             answerSeconds
         );
 
-        return (
-            new GeoAnswerChecked(isCorrect, question.CorrectOptionIndex, pointsEarned, totalPoints),
-            GeoGameError.None
-        );
+        return (new GeoAnswerChecked(
+        isCorrect,
+        question.CorrectOptionIndex,
+        pointsEarned,
+        progress.Points)
+        {
+            CurrentStreak = progress.CurrentStreak,
+            BestStreak = progress.BestStreak
+        },
+        GeoGameError.None);
     }
 }

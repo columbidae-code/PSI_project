@@ -39,7 +39,10 @@ namespace beveikZinojau.lt.Services
                     GamesLost: s.GamesLost,
                     TotalQuestions: s.TotalQuestions,
                     CorrectAnswers: s.CorrectAnswers,
-                    TotalAnswerTimeSeconds: s.TotalAnswerTimeSeconds))
+                    TotalAnswerTimeSeconds: s.TotalAnswerTimeSeconds)
+                {
+                    BestStreak = s.BestStreak
+                })
                 .ToListAsync();
         }
 
@@ -50,6 +53,35 @@ namespace beveikZinojau.lt.Services
                 .ToListAsync();
 
             return PlayerSummary.FromStats(stats);
+        }
+
+        public async Task<List<ModeStatisticsEntry>> GetUserStatsByModeAsync(string username, string mode)
+        {
+            var results = _db.GameResults
+                .AsNoTracking()
+                .Where(r => r.User.UserName == username);
+
+            results = mode switch
+            {
+                "single" => results.Where(r => r.IsMultiplayer == false),
+                "multi" => results.Where(r => r.IsMultiplayer == true),
+                "unknown" => results.Where(r => r.IsMultiplayer == null),
+                "all" => results,
+                _ => throw new ArgumentException("Unknown game mode.", nameof(mode))
+            };
+
+            return await results
+                .GroupBy(r => r.Category.CategoryName)
+                .Select(g => new ModeStatisticsEntry(
+                    g.Key,
+                    g.Sum(r => (long)r.Score),
+                    g.Count(),
+                    g.Sum(r => r.QuestionsAnswered),
+                    g.Sum(r => r.CorrectAnswers),
+                    g.Sum(r => r.TotalAnswerTimeSeconds),
+                    g.Max(r => r.BestStreak)
+                ))
+                .ToListAsync();
         }
     }
 }

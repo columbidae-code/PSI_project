@@ -4,5 +4,8 @@
         int QuestionCount,
         List<int> Levels,
         int? Seed = null
-    );
+    )
+    {
+        public bool? IsMultiplayer { get; init; }
+    }
 }

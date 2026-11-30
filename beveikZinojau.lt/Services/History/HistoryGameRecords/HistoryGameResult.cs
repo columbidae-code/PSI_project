@@ -7,5 +7,8 @@
         double AccuracyPercent,
         int TotalPoints,
         bool Saved
-    );
+    )
+    {
+        public int BestStreak { get; init; }
+    }
 }

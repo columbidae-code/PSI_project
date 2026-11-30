@@ -21,5 +21,7 @@ namespace beveikZinojau.lt.Data
         public int CorrectAnswers { get; set; }
         public double TotalAnswerTimeSeconds { get; set; }
         public DateTime PlayedAt { get; set; } = DateTime.UtcNow;
+        public int? BestStreak { get; set; }
+        public bool? IsMultiplayer { get; set; }
     }
 }

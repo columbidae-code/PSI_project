@@ -54,7 +54,8 @@ public class HistoryGameService : IHistoryGameService
             scope: scope,
             period: period,
             difficulty: request.Difficulty,
-            userId: userId
+            userId: userId,
+            isMultiplayer: request.IsMultiplayer
         );
 
         Guid sessionId = _sessions.Add(session);
@@ -175,7 +176,7 @@ public class HistoryGameService : IHistoryGameService
             new AnswerTiming(answerSeconds, rule.TimeLimitSeconds)
         );
 
-        int totalPoints = session.RecordAnswer(
+        var progress = session.RecordAnswerWithStats(
             request.PlayerId,
             isCorrect,
             pointsEarned,
@@ -187,7 +188,16 @@ public class HistoryGameService : IHistoryGameService
             .ToList();
 
         return (
-            new HistoryAnswerChecked(isCorrect, revealed, pointsEarned, totalPoints),
+            new HistoryAnswerChecked(
+                isCorrect,
+                revealed,
+                pointsEarned,
+                progress.Points
+            )
+            {
+                CurrentStreak = progress.CurrentStreak,
+                BestStreak = progress.BestStreak
+            },
             HistoryGameError.None
         );
     }
@@ -222,7 +232,9 @@ public class HistoryGameService : IHistoryGameService
                     Score = points,
                     QuestionsAnswered = answered,
                     CorrectAnswers = correct,
-                    TotalAnswerTimeSeconds = totalSeconds
+                    TotalAnswerTimeSeconds = totalSeconds,
+                    BestStreak = stats.Value.BestStreak,
+                    IsMultiplayer = session.IsMultiplayer
                 });
             }
             catch
@@ -243,7 +255,10 @@ public class HistoryGameService : IHistoryGameService
             accuracy,
             points,
             session.UserId is not null
-        );
+        )
+        {
+            BestStreak = stats.Value.BestStreak
+        };
 
         return (result, HistoryGameError.None);
     }
