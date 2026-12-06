@@ -1,4 +1,4 @@
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Models.Structs;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using beveikZinojau.lt.Services.Geography.GeoGameEnum;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;

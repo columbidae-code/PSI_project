@@ -1,7 +1,6 @@
 using beveikZinojau.lt.Data;
 using beveikZinojau.lt.Services.MathGame;
 using beveikZinojau.lt.Services;
-using beveikZinojau.lt.Exceptions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using beveikZinojau.lt.Extensions;

@@ -1,5 +1,4 @@
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Services.Geography.GeoGameEnum;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 using beveikZinojau.lt.Services.Geography.GeoInterfaces;

@@ -1,4 +1,4 @@
-using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Scoring.Accentuation;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameEnum;

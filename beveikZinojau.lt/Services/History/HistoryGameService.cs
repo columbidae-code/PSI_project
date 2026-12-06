@@ -1,5 +1,5 @@
-using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Models.Structs;
 using beveikZinojau.lt.Services.History.HistoryGameEnum;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;

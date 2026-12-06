@@ -1,5 +1,7 @@
 using beveikZinojau.lt.Models;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
+using beveikZinojau.lt.Services.Geography.GeoModels;
+
 using beveikZinojau.lt.Services.Geography.GeoInterfaces;
 
 namespace beveikZinojau.lt.Services.Geography;

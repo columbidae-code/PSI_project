@@ -1,6 +1,6 @@
-using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Models.Structs;
 using beveikZinojau.lt.Scoring.Math;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
@@ -11,10 +11,7 @@ using beveikZinojau.lt.Services.MathGame.MathModels;
 using beveikZinojau.lt.Services.MathGame.MathRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
 
 
 namespace beveikZinojau.lt.Services.MathGame

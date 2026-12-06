@@ -1,5 +1,5 @@
 using beveikZinojau.lt.Models.Enums;
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Models.Structs;
 using beveikZinojau.lt.Scoring.Accentuation;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameEnum;
