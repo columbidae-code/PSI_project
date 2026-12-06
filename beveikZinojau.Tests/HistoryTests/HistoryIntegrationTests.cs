@@ -1,4 +1,5 @@
 using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Models.Enums;
 using beveikZinojau.lt.Scoring;
 using beveikZinojau.lt.Services.History;
