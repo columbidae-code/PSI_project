@@ -54,7 +54,7 @@ namespace beveikZinojau.lt.Scoring
 
             if (results.BestStreak is int bestStreak)
             {
-                userStats.BestStreak = Math.Max(
+                userStats.BestStreak = System.Math.Max(
                     userStats.BestStreak ?? 0,
                     bestStreak
                 );
