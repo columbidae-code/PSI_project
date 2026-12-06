@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Models.Enums;
+using beveikZinojau.lt.Models.Structs;
+using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using Microsoft.Extensions.Options;
 
 namespace beveikZinojau.lt.Scoring

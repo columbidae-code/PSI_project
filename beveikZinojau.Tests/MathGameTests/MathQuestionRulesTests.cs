@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Models.Enums;
+using beveikZinojau.lt.Scoring.Math;
 using beveikZinojau.lt.Services.MathGame;
 using beveikZinojau.lt.Services.MathGame.MathRecords;
 

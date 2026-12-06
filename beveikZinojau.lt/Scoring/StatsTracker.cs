@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Scoring

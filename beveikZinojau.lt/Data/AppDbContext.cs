@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Cryptography.X509Certificates;
 using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Services.Accentuation.AccentuationModels;
+using beveikZinojau.lt.Services.History.HistoryModels;
 
 namespace beveikZinojau.lt.Data
 {

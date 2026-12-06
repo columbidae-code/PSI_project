@@ -1,5 +1,3 @@
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Services.Geography;
 using beveikZinojau.lt.Services.Geography.GeoGameEnum;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 using beveikZinojau.lt.Exceptions;
@@ -7,6 +5,8 @@ using beveikZinojau.lt.Exceptions;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using beveikZinojau.lt.Services.Geography.GeoInterfaces;
+using beveikZinojau.lt.Services.Geography.GeoModels;
 
 namespace beveikZinojau.lt.Controllers
 {

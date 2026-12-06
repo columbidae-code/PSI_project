@@ -1,9 +1,10 @@
 using System.Net;
 using System.Net.Http.Json;
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Models.Enums;
 using beveikZinojau.lt.Services.History;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
+using beveikZinojau.lt.Services.History.HistoryModels;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;

@@ -1,4 +1,4 @@
-﻿using beveikZinojau.lt.Models;
+﻿using beveikZinojau.lt.Services.MathGame.MathModels;
 
 namespace beveikZinojau.Tests.MathGameTests
 {

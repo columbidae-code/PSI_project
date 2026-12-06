@@ -1,5 +1,6 @@
 ﻿using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Models.Enums;
 using beveikZinojau.lt.Scoring;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;

@@ -1,6 +1,6 @@
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Services;
 using beveikZinojau.lt.Services.ServiceHelpers;
+using beveikZinojau.lt.Services.ServiceInterfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;

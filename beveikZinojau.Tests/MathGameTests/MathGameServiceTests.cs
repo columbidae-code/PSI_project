@@ -1,9 +1,13 @@
 ﻿using System.Globalization;
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Models.Enums;
 using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Scoring.Math;
+using beveikZinojau.lt.Services.Geography.GeoModels;
 using beveikZinojau.lt.Services.MathGame;
 using beveikZinojau.lt.Services.MathGame.MathEnum;
+using beveikZinojau.lt.Services.MathGame.MathModels;
 using beveikZinojau.lt.Services.MathGame.MathRecords;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;

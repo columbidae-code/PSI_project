@@ -1,6 +1,8 @@
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Models.Enums;
+using beveikZinojau.lt.Scoring.History;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
+using beveikZinojau.lt.Services.History.HistoryInterfaces;
+using beveikZinojau.lt.Services.History.HistoryModels;
 
 namespace beveikZinojau.lt.Services.History;
 

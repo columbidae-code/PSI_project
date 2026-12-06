@@ -1,10 +1,12 @@
 ﻿using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Services.ServiceHelpers.Statistics;
+using beveikZinojau.lt.Services.ServiceInterfaces;
 
 namespace beveikZinojau.lt.Services
 {

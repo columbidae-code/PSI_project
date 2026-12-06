@@ -1,4 +1,4 @@
-﻿using beveikZinojau.lt.Models;
+﻿using beveikZinojau.lt.Services.Geography.GeoModels;
 using System;
 using System.Collections.Generic;
 using System.Text;
