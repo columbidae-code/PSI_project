@@ -1,10 +1,10 @@
 ﻿using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 using beveikZinojau.lt.Services.Geography.GeoModels;
-using beveikZinojau.lt.Services.MathGame.MathEnum;
-using beveikZinojau.lt.Services.MathGame.MathModels;
-using beveikZinojau.lt.Services.MathGame.MathRecords;
+using beveikZinojau.lt.Services.Mathematics.MathGameEnum;
+using beveikZinojau.lt.Services.Mathematics.MathGameModels;
+using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 
-namespace beveikZinojau.lt.Services.MathGame.MathInterfaces
+namespace beveikZinojau.lt.Services.Mathematics.MathGameInterfaces
 {
     public interface IMathGameService
     {

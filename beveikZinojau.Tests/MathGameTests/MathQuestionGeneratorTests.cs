@@ -1,5 +1,5 @@
-﻿using beveikZinojau.lt.Services.MathGame;
-using beveikZinojau.lt.Services.MathGame.MathRecords;
+﻿using beveikZinojau.lt.Services.Mathematics;
+using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 using System;
 using System.Collections.Generic;
 using System.Reflection.Emit;

@@ -1,17 +1,17 @@
 ﻿using beveikZinojau.lt.Data;
 using beveikZinojau.lt.Scoring;
 using beveikZinojau.lt.Services.Geography;
-using beveikZinojau.lt.Services.MathGame.MathRecords;
-using beveikZinojau.lt.Services.MathGame.MathEnum;
+using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
+using beveikZinojau.lt.Services.Mathematics.MathGameEnum;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using System.Data;
 using System.Security.Claims;
 using System.Text.Json;
-using beveikZinojau.lt.Services.MathGame.MathInterfaces;
+using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
 using beveikZinojau.lt.Services.Geography.GeoModels;
-using beveikZinojau.lt.Services.MathGame.MathModels;
+using beveikZinojau.lt.Services.Mathematics.MathGameModels;
 
 namespace beveikZinojau.lt.Controllers
 {

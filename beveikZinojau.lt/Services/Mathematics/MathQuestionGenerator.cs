@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Text;
 using beveikZinojau.lt.Services.Geography.GeoModels;
-using beveikZinojau.lt.Services.MathGame.MathInterfaces;
-using beveikZinojau.lt.Services.MathGame.MathRecords;
+using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
+using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 
-namespace beveikZinojau.lt.Services.MathGame
+namespace beveikZinojau.lt.Services.Mathematics
 {
 
 

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace beveikZinojau.lt.Services.MathGame.MathRecords
+namespace beveikZinojau.lt.Services.Mathematics.MathGameRecords
 {
     public record MathQuestionIssued(
         Guid QuestionId,

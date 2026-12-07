@@ -1,6 +1,6 @@
-﻿using beveikZinojau.lt.Services.MathGame.MathRecords;
+﻿using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 
-namespace beveikZinojau.lt.Services.MathGame.MathInterfaces
+namespace beveikZinojau.lt.Services.Mathematics.MathGameInterfaces
 {
     public interface IMathQuestionGenerator
     {

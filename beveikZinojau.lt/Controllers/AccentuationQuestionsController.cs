@@ -9,14 +9,14 @@ using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;
 namespace beveikZinojau.lt.Controllers;
 
 [ApiController, Route("api/accentuation")]
-public class AccentuationController : ControllerBase
+public class AccentuationQuestionsController : ControllerBase
 {
     private readonly IAccentuationSessionService _sessionService;
     private readonly IAccentuationQuestionService _questionService;
     private readonly IAccentuationAnswerService _answerService;
     private readonly IAccentuationResultService _resultService;
 
-    public AccentuationController(
+    public AccentuationQuestionsController(
         IAccentuationSessionService sessionService,
         IAccentuationQuestionService questionService,
         IAccentuationAnswerService answerService,

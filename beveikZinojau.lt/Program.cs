@@ -1,5 +1,5 @@
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Services.MathGame;
+using beveikZinojau.lt.Services.Mathematics;
 using beveikZinojau.lt.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -8,7 +8,7 @@ using beveikZinojau.lt.Services.Geography;
 using beveikZinojau.lt.Services.History;
 using beveikZinojau.lt.Services.Accentuation;
 using beveikZinojau.lt.Data.DBClasses;
-using beveikZinojau.lt.Services.MathGame.MathInterfaces;
+using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
 using beveikZinojau.lt.Services.History.HistoryInterfaces;
 using beveikZinojau.lt.Services.Geography.GeoInterfaces;
 using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;

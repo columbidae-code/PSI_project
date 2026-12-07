@@ -5,16 +5,16 @@ using beveikZinojau.lt.Scoring.Math;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 using beveikZinojau.lt.Services.Geography.GeoModels;
-using beveikZinojau.lt.Services.MathGame.MathEnum;
-using beveikZinojau.lt.Services.MathGame.MathInterfaces;
-using beveikZinojau.lt.Services.MathGame.MathModels;
-using beveikZinojau.lt.Services.MathGame.MathRecords;
+using beveikZinojau.lt.Services.Mathematics.MathGameEnum;
+using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
+using beveikZinojau.lt.Services.Mathematics.MathGameModels;
+using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
 using System.Globalization;
 
 
-namespace beveikZinojau.lt.Services.MathGame
+namespace beveikZinojau.lt.Services.Mathematics
 {
 
     public class MathGameService : IMathGameService

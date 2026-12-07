@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace beveikZinojau.lt.Services.MathGame.MathEnum
+namespace beveikZinojau.lt.Services.Mathematics.MathGameEnum
 {
     public enum MathGameError
     {

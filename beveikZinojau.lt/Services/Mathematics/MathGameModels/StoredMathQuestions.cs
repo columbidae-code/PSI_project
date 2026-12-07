@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace beveikZinojau.lt.Services.MathGame.MathModels
+namespace beveikZinojau.lt.Services.Mathematics.MathGameModels
 {
     public class StoredMathQuestion
     {
