@@ -3,8 +3,8 @@ using System.Text.Json;
 using beveikZinojau.lt.Exceptions;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
-using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;
-using beveikZinojau.lt.Services.Accentuation.AccentuationModels;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameModels;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 

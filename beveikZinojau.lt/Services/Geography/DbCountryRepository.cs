@@ -1,6 +1,6 @@
 using beveikZinojau.lt.Data;
 using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Services.Geography.GeoInterfaces;
+using beveikZinojau.lt.Services.Geography.GeoGameInterfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Services.Geography;

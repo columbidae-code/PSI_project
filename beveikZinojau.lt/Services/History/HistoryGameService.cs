@@ -5,10 +5,10 @@ using beveikZinojau.lt.Services.History.HistoryGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
 using beveikZinojau.lt.Exceptions;
-using beveikZinojau.lt.Services.History.HistoryInterfaces;
+using beveikZinojau.lt.Services.History.HistoryGameInterfaces;
 using beveikZinojau.lt.Scoring.History;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
-using beveikZinojau.lt.Services.History.HistoryModels;
+using beveikZinojau.lt.Services.History.HistoryGameModels;
 
 
 namespace beveikZinojau.lt.Services.History;

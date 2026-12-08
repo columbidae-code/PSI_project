@@ -1,6 +1,6 @@
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;
-using beveikZinojau.lt.Services.Accentuation.AccentuationModels;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Services.Accentuation;

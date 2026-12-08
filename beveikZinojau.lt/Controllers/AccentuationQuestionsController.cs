@@ -4,7 +4,7 @@ using beveikZinojau.lt.Exceptions;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
 
 namespace beveikZinojau.lt.Controllers;
 

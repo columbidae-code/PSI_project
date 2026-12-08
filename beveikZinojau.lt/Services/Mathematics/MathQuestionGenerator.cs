@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using beveikZinojau.lt.Services.Geography.GeoModels;
+using beveikZinojau.lt.Services.Geography.GeoGameModels;
 using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
 using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 

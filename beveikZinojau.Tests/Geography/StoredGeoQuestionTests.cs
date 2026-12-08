@@ -1,4 +1,4 @@
-using beveikZinojau.lt.Services.Geography.GeoModels;
+using beveikZinojau.lt.Services.Geography.GeoGameModels;
 
 namespace beveikZinojau.Tests.Geography;
 

@@ -1,5 +1,5 @@
 ﻿using beveikZinojau.lt.Services.Geography.GeoGameRecords;
-using beveikZinojau.lt.Services.Geography.GeoModels;
+using beveikZinojau.lt.Services.Geography.GeoGameModels;
 using beveikZinojau.lt.Services.Mathematics.MathGameEnum;
 using beveikZinojau.lt.Services.Mathematics.MathGameModels;
 using beveikZinojau.lt.Services.Mathematics.MathGameRecords;

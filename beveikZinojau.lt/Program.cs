@@ -9,9 +9,9 @@ using beveikZinojau.lt.Services.History;
 using beveikZinojau.lt.Services.Accentuation;
 using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
-using beveikZinojau.lt.Services.History.HistoryInterfaces;
-using beveikZinojau.lt.Services.Geography.GeoInterfaces;
-using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;
+using beveikZinojau.lt.Services.History.HistoryGameInterfaces;
+using beveikZinojau.lt.Services.Geography.GeoGameInterfaces;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
 using beveikZinojau.lt.Services.ServiceInterfaces;
 
 var builder = WebApplication.CreateBuilder(args);

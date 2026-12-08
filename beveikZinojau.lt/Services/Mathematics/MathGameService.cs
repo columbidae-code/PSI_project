@@ -1,10 +1,10 @@
 using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Models;
 using beveikZinojau.lt.Models.Structs;
-using beveikZinojau.lt.Scoring.Math;
+using beveikZinojau.lt.Scoring.Mathematics;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
-using beveikZinojau.lt.Services.Geography.GeoModels;
+using beveikZinojau.lt.Services.Geography.GeoGameModels;
 using beveikZinojau.lt.Services.Mathematics.MathGameEnum;
 using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
 using beveikZinojau.lt.Services.Mathematics.MathGameModels;

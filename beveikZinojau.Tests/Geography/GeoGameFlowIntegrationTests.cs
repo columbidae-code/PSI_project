@@ -4,7 +4,7 @@ using System.Net.Http.Json;
 using beveikZinojau.lt.Data;
 using beveikZinojau.lt.Models;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
-using beveikZinojau.lt.Services.Geography.GeoInterfaces;
+using beveikZinojau.lt.Services.Geography.GeoGameInterfaces;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;

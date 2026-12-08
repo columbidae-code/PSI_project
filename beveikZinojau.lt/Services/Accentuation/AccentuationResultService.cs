@@ -3,7 +3,7 @@ using beveikZinojau.lt.Scoring.Accentuation;
 using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameEnum;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameRecords;
-using beveikZinojau.lt.Services.Accentuation.AccentuationInterfaces;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 

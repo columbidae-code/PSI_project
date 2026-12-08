@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using beveikZinojau.lt.Models.Enums;
-using beveikZinojau.lt.Scoring.Math;
+using beveikZinojau.lt.Scoring.Mathematics;
 using beveikZinojau.lt.Services.Mathematics;
 using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 

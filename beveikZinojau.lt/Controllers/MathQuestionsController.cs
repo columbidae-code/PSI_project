@@ -10,7 +10,7 @@ using System.Data;
 using System.Security.Claims;
 using System.Text.Json;
 using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
-using beveikZinojau.lt.Services.Geography.GeoModels;
+using beveikZinojau.lt.Services.Geography.GeoGameModels;
 using beveikZinojau.lt.Services.Mathematics.MathGameModels;
 
 namespace beveikZinojau.lt.Controllers
