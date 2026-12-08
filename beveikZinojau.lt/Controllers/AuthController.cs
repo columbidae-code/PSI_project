@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Runtime.CompilerServices;
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Services;
-using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Authorization;
+using beveikZinojau.lt.Services.ServiceHelpers.Authentication;
+using beveikZinojau.lt.Services.ServiceInterfaces;
 
 
 namespace beveikZinojau.lt.Controllers

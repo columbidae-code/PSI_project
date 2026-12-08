@@ -1,4 +1,5 @@
-﻿using beveikZinojau.lt.Models;
+﻿using beveikZinojau.lt.Models.Enums;
+using beveikZinojau.lt.Models.Structs;
 using beveikZinojau.lt.Scoring;
 
 namespace beveikZinojau.Tests.ScoringTests

@@ -1,9 +1,12 @@
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Scoring;
+using beveikZinojau.lt.Models.Structs;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using beveikZinojau.lt.Services.Geography.GeoGameEnum;
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 using Microsoft.Extensions.Caching.Memory;
+using beveikZinojau.lt.Services.Geography.GeoGameInterfaces;
+using beveikZinojau.lt.Scoring.Geography;
+using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
+using beveikZinojau.lt.Services.Geography.GeoGameModels;
 
 namespace beveikZinojau.lt.Services.Geography;
 

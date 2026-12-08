@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Scoring
@@ -52,7 +54,7 @@ namespace beveikZinojau.lt.Scoring
 
             if (results.BestStreak is int bestStreak)
             {
-                userStats.BestStreak = Math.Max(
+                userStats.BestStreak = System.Math.Max(
                     userStats.BestStreak ?? 0,
                     bestStreak
                 );

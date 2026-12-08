@@ -1,5 +1,4 @@
 using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Services.History;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
 using beveikZinojau.lt.Services.History.HistoryGameEnum;
 using beveikZinojau.lt.Exceptions;
@@ -7,6 +6,7 @@ using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using System.Security.Claims;
+using beveikZinojau.lt.Services.History.HistoryGameInterfaces;
 
 namespace beveikZinojau.lt.Controllers
 {

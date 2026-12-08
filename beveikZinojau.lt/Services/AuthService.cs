@@ -1,7 +1,8 @@
 ﻿using beveikZinojau.lt.Controllers;
-using beveikZinojau.lt.Data;
+using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Extensions;
-using beveikZinojau.lt.Services.ServiceHelpers;
+using beveikZinojau.lt.Services.ServiceHelpers.Authentication;
+using beveikZinojau.lt.Services.ServiceInterfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;

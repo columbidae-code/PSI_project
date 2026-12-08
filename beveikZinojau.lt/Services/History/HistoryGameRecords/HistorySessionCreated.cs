@@ -1,4 +1,4 @@
-﻿using beveikZinojau.lt.Models;
+﻿using beveikZinojau.lt.Models.Enums;
 
 namespace beveikZinojau.lt.Services.History.HistoryGameRecords
 {

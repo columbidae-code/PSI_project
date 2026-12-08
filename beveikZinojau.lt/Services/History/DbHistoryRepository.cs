@@ -1,5 +1,6 @@
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Services.History.HistoryGameInterfaces;
+using beveikZinojau.lt.Services.History.HistoryGameModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace beveikZinojau.lt.Services.History;

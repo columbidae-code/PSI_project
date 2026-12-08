@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Scoring;
-using beveikZinojau.lt.Services.MathGame;
-using beveikZinojau.lt.Services.MathGame.MathRecords;
+using beveikZinojau.lt.Models.Enums;
+using beveikZinojau.lt.Scoring.Mathematics;
+using beveikZinojau.lt.Services.Mathematics;
+using beveikZinojau.lt.Services.Mathematics.MathGameRecords;
 
 namespace beveikZinojau.Tests.MathGameTests
 {

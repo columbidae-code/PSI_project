@@ -8,3 +8,6 @@ appsettings.Development.json
 **/node_modules/
 **/dist/
 **/TestResults/
+beveikZinojau.lt/Data/Accentuation/level*.json
+beveikZinojau.lt/Data/Geography/countries.json
+beveikZinojau.lt/Data/History/history_events.json

@@ -1,9 +1,10 @@
-using beveikZinojau.lt.Models;
-using beveikZinojau.lt.Scoring;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameRecords;
 using beveikZinojau.lt.Services.ServiceHelpers;
 using Microsoft.Extensions.Caching.Memory;
 using beveikZinojau.lt.Exceptions;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
+using beveikZinojau.lt.Scoring.Accentuation;
+using beveikZinojau.lt.Services.Accentuation.AccentuationGameModels;
 
 namespace beveikZinojau.lt.Services.Accentuation;
 

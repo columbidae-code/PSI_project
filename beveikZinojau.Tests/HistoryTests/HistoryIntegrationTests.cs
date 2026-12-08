@@ -1,9 +1,12 @@
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Models;
+using beveikZinojau.lt.Data.DBClasses;
+using beveikZinojau.lt.Models.Enums;
 using beveikZinojau.lt.Scoring;
 using beveikZinojau.lt.Services.History;
 using beveikZinojau.lt.Services.History.HistoryGameEnum;
 using beveikZinojau.lt.Services.History.HistoryGameRecords;
+using beveikZinojau.lt.Services.History.HistoryGameInterfaces;
+using beveikZinojau.lt.Services.History.HistoryGameModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;

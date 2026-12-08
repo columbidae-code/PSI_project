@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using beveikZinojau.lt.Data;
-using beveikZinojau.lt.Entities; // Adjust namespace if Country lives elsewhere
+using beveikZinojau.lt.Models; // Adjust namespace if Country lives elsewhere
 using beveikZinojau.lt.Services.Geography.GeoGameRecords;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;

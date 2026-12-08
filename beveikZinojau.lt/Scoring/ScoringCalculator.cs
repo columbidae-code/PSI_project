@@ -1,8 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using beveikZinojau.lt.Models;
-using Microsoft.Extensions.Options;
+﻿using beveikZinojau.lt.Models.Enums;
+using beveikZinojau.lt.Models.Structs;
+using beveikZinojau.lt.Scoring.StatsAndScoringInterfaces;
+using System;
 
 namespace beveikZinojau.lt.Scoring
 {
@@ -25,7 +24,7 @@ namespace beveikZinojau.lt.Scoring
 
             double points = _config.BasePoints * speedMultiplier * GetDifficultyMultiplier(difficulty);
 
-            return (int)Math.Round(points);
+            return (int)System.Math.Round(points);
         }
 
         public double GetDifficultyMultiplier(DifficultyLevel difficulty)
