@@ -101,6 +101,17 @@ builder.Services.AddScoped<IAccentuationResultService, AccentuationResultService
 
 var app = builder.Build();
 
+bool autoMigrate = app.Configuration.GetValue("Database:AutoMigrate", true);
+if (autoMigrate)
+{
+    using IServiceScope scope = app.Services.CreateScope();
+    AppDbContext db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    if (db.Database.IsNpgsql())
+    {
+        await db.Database.MigrateAsync();
+    }
+}
+
 // HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
