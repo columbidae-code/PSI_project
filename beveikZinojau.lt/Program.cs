@@ -92,7 +92,6 @@ builder.Services.AddSingleton<IHistoryQuestionGenerator,HistoryQuestionGenerator
 builder.Services.AddScoped<IHistoryGameService, HistoryGameService>();
 
 // Accentuation services
-builder.Services.AddSingleton<IParserService,ParserService>();
 builder.Services.AddScoped<IAccentuationRepository, DbAccentuationRepository>();
 builder.Services.AddScoped<IAccentuationSessionService, AccentuationSessionService>();
 builder.Services.AddScoped<IAccentuationQuestionService, AccentuationQuestionService>();
