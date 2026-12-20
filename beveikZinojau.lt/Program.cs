@@ -74,7 +74,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
             "http://localhost:5173",
             "http://localhost:5174",
-            "https://beveikzinojau.vercel.app/"
+            "https://beveikzinojau.vercel.app"
         )
         .AllowAnyHeader()
         .AllowAnyMethod()
