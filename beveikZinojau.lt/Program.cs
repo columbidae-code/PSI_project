@@ -1,22 +1,23 @@
+using System.Security.Claims;
 using beveikZinojau.lt.Data;
 using beveikZinojau.lt.Data.DBClasses;
 using beveikZinojau.lt.Extensions;
 using beveikZinojau.lt.GameRoom;
+using beveikZinojau.lt.Monitoring;
 using beveikZinojau.lt.Services;
 using beveikZinojau.lt.Services.Accentuation;
 using beveikZinojau.lt.Services.Accentuation.AccentuationGameInterfaces;
 using beveikZinojau.lt.Services.Geography;
 using beveikZinojau.lt.Services.Geography.GeoGameInterfaces;
 using beveikZinojau.lt.Services.History;
-using beveikZinojau.lt.Monitoring;
 using beveikZinojau.lt.Services.History.HistoryGameInterfaces;
 using beveikZinojau.lt.Services.Mathematics;
 using beveikZinojau.lt.Services.Mathematics.MathGameInterfaces;
 using beveikZinojau.lt.Services.ServiceInterfaces;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
-using Microsoft.AspNetCore.DataProtection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -59,6 +60,24 @@ builder.Services.AddApplicationServices(builder.Configuration);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<AppDbContext>("database", tags: new[] { "ready" });
+builder.Services.Configure<HealthCheckServiceOptions>(options =>
+{
+    // A hanging connection must count as "down" quickly.
+    options.Registrations.First(r => r.Name == "database").Timeout = TimeSpan.FromSeconds(3);
+});
+// Run all checks every 10s and publish them as the health_check_status metric.
+builder.Services.Configure<HealthCheckPublisherOptions>(options =>
+{
+    options.Delay = TimeSpan.FromSeconds(5);
+    options.Period = TimeSpan.FromSeconds(10);
+    options.Timeout = TimeSpan.FromSeconds(8);
+});
+builder.Services.AddSingleton<IHealthCheckPublisher, HealthMetricsPublisher>();
+
+
 // Container services
 builder.Services.AddControllers();
 builder.Services.AddScoped<IGameResultService, GameResultService>();
